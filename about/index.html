@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Про проєкт «База секондів України» | bazasecond.com.ua</title>
+  <meta name="description" content="Дізнайтесь більше про проєкт «База секондів України» — онлайн-довідник секонд-хендів, Telegram-бот та мобільний додаток для пошуку секонд-хендів в Україні.">
+  <link rel="canonical" href="https://bazasecond.com.ua/about/">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#a84a42">
+  <meta property="og:title" content="Про проєкт «База секондів України»">
+  <meta property="og:description" content="Онлайн-довідник та інтерактивна карта секонд-хендів в Україні. Telegram-бот та Android-додаток.">
+  <meta property="og:url" content="https://bazasecond.com.ua/about/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://bazasecond.com.ua/icon-512.png">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-7RY8SDZLGH"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-7RY8SDZLGH');
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --green: #4CAF80;
+      --bg: #141412;
+      --surface: #242420;
+      --card-border: #2E2E2A;
+      --outline: #8A8880;
+      --on-surface: #F0EEE8;
+      --appbar-bg: #1E1E1B;
+      --appbar-fg: #F0EEE8;
+      --primary-container: #1B4332;
+      --on-primary-container: #AEECC9;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      font-family: 'Roboto', sans-serif;
+      background: var(--bg);
+      color: var(--on-surface);
+      min-height: 100%;
+    }
+
+    /* ── Header ── */
+    header {
+      background: var(--appbar-bg);
+      padding: calc(env(safe-area-inset-top, 0px) + 12px) 16px 14px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 1px solid var(--card-border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .back-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--appbar-fg);
+      padding: 6px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      text-decoration: none;
+      transition: background 0.15s;
+    }
+    .back-btn:active { background: rgba(255,255,255,0.1); }
+
+    header h1 {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--appbar-fg);
+      flex: 1;
+    }
+
+    /* ── Content ── */
+    .content {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 24px 16px 60px;
+    }
+
+    h2 {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      line-height: 1.3;
+    }
+
+    h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--green);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-top: 28px;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 15px;
+      line-height: 1.65;
+      color: rgba(240, 238, 232, 0.88);
+      margin-bottom: 12px;
+    }
+
+    ul {
+      padding-left: 20px;
+      margin-bottom: 12px;
+    }
+
+    li {
+      font-size: 15px;
+      line-height: 1.65;
+      color: rgba(240, 238, 232, 0.88);
+      margin-bottom: 6px;
+    }
+
+    a {
+      color: var(--green);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    a:hover { opacity: 0.85; }
+
+    .divider {
+      border: none;
+      border-top: 1px solid var(--card-border);
+      margin: 24px 0;
+    }
+
+    /* ── Geography grid ── */
+    .city-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 16px;
+      margin-bottom: 12px;
+    }
+    .city-grid a {
+      font-size: 14px;
+      white-space: nowrap;
+    }
+
+    /* ── Back to home button ── */
+    .home-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 32px;
+      background: var(--green);
+      color: #141412;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 11px 20px;
+      border-radius: 12px;
+      transition: opacity 0.15s;
+    }
+    .home-btn:hover { opacity: 0.9; color: #141412; }
+  </style>
+</head>
+<body>
+
+<header>
+  <a class="back-btn" href="/" aria-label="На головну">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+      <polyline points="15 18 9 12 15 6"/>
+    </svg>
+  </a>
+  <h1>Про проєкт</h1>
+</header>
+
+<div class="content">
+
+  <h2>Про проєкт «База секондів України»</h2>
+
+  <p>«База секондів України» (<a href="https://bazasecond.com.ua/">bazasecond.com.ua</a>) — це онлайн-довідник та інтерактивна карта секонд-хенд магазинів в обласних центрах України. Головна мета сервісу — зібрати в одному ресурсі адреси магазинів та дні оновлення товару (завози).</p>
+
+  <hr class="divider">
+
+  <h3>Чому виникла ідея?</h3>
+
+  <p>Пошук секонд-хендів часто перетворюється на квест: адреси магазинів розкидані по різних картах, а інформацію про дні оновлень у різних точках доводиться шукати окремо.</p>
+
+  <p>Історія проєкту почалася ще у 2022 році зі створення <a href="https://t.me/lvivsecondhand_bot" target="_blank" rel="noopener">Telegram-бота</a> для швидкого пошуку магазинів. З часом ідея природно переросла у повноцінну екосистему: з'явився сайт <a href="https://bazasecond.com.ua/">bazasecond.com.ua</a> та <a href="https://play.google.com/store/apps/details?id=com.sviatoslav.secondhand" target="_blank" rel="noopener">мобільний додаток для Android</a>. Сьогодні це єдина структурована база, яка доступна у різних форматах залежно від вподобань користувача.</p>
+
+  <hr class="divider">
+
+  <h3>Що можна знайти в базі?</h3>
+
+  <p>На платформі зібрано інформацію про сотні магазинів в обласних центрах України. У каталозі представлені як відомі мережі (Humana, EconomClass, EUROMARKA, Євро Секонд Хенд, Євро Тренд тощо), так і локальні секонд-хенди.</p>
+
+  <p>На сайті доступні:</p>
+  <ul>
+    <li>Інтерактивна карта для швидкого пошуку найближчого магазину поруч із вами;</li>
+    <li>Зручний список для пошуку за фільтрами (за містом, днем оновлення чи іншим параметром: мережею, днем оновлення «люксу» тощо).</li>
+  </ul>
+
+  <hr class="divider">
+
+  <h3>Географія проєкту</h3>
+
+  <p>На цей момент ви вже зараз можете переглянути адреси та дні оновлення у таких містах:</p>
+
+  <div class="city-grid">
+    <a href="/kyiv/">Секонд-хенди у Києві</a>
+    <a href="/lviv/">Секонд-хенди у Львові</a>
+    <a href="/kharkiv/">Секонд-хенди у Харкові</a>
+    <a href="/dnipro/">Секонд-хенди у Дніпрі</a>
+    <a href="/odesa/">Секонд-хенди в Одесі</a>
+    <a href="/ternopil/">Секонд-хенди у Тернополі</a>
+    <a href="/rivne/">Секонд-хенди у Рівному</a>
+    <a href="/ivano-frankivsk/">Секонд-хенди в Івано-Франківську</a>
+    <a href="/chernivtsi/">Секонд-хенди у Чернівцях</a>
+    <a href="/lutsk/">Секонд-хенди у Луцьку</a>
+    <a href="/zhytomyr/">Секонд-хенди у Житомирі</a>
+    <a href="/khmelnytskyi/">Секонд-хенди у Хмельницькому</a>
+    <a href="/uzhgorod/">Секонд-хенди в Ужгороді</a>
+    <a href="/vinnytsia/">Секонд-хенди у Вінниці</a>
+    <a href="/cherkasy/">Секонд-хенди у Черкасах</a>
+    <a href="/poltava/">Секонд-хенди у Полтаві</a>
+    <a href="/chernihiv/">Секонд-хенди у Чернігові</a>
+    <a href="/sumy/">Секонд-хенди у Сумах</a>
+    <a href="/kropyvnytskyi/">Секонд-хенди у Кропивницькому</a>
+    <a href="/mykolaiv/">Секонд-хенди у Миколаєві</a>
+  </div>
+
+  <hr class="divider">
+
+  <h3>Як формуються дані та як запропонувати зміни?</h3>
+
+  <p>Інформація на сайті формується на основі відкритих джерел, офіційних сторінок мереж, а також завдяки активній спільноті відвідувачів.</p>
+
+  <p>Знаєте новий магазин, якого ще немає на карті, або зауважили, яка інформація потребує корективів? Ви можете легко запропонувати зміни на сайті або в нашому <a href="https://t.me/lvivsecondhand_bot" target="_blank" rel="noopener">Telegram-боті</a>.</p>
+
+  <hr class="divider">
+
+  <h3>Контакти та зворотний зв'язок</h3>
+
+  <p>Якщо у вас є пропозиції щодо співпраці, ідеї для покращення функціоналу або інші коментарі — пишіть нам:</p>
+
+  <ul>
+    <li>Instagram: <a href="https://www.instagram.com/lvivsecondhand_bot/" target="_blank" rel="noopener">@lvivsecondhand_bot</a></li>
+    <li>Telegram-бот: <a href="https://t.me/lvivsecondhand_bot" target="_blank" rel="noopener">@lvivsecondhand_bot</a></li>
+    <li>Email: <a href="mailto:sviatoslav.parashchak@gmail.com">sviatoslav.parashchak@gmail.com</a></li>
+  </ul>
+
+  <a class="home-btn" href="/">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+      <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+      <polyline points="9 22 9 12 15 12 15 22"/>
+    </svg>
+    На головну сторінку
+  </a>
+
+</div>
+
+</body>
+</html>
