@@ -3879,12 +3879,12 @@ window.trSubmitFind = async function() {
       return;
     }
 
-    // Compress to <= ~120 KB and keep as data URL inside the Firestore document
-    let q = 0.72, dim = 900, compressed;
-    for (let i = 0; i < 5; i++) {
+    // Compress to <= ~240 KB and keep as data URL inside the Firestore document
+    let q = 0.82, dim = 1200, compressed;
+    for (let i = 0; i < 6; i++) {
       compressed = await trCompressPhoto(trPhotoFile, dim, q);
-      if (compressed.size <= 120 * 1024) break;
-      q -= 0.08; dim -= 120;
+      if (compressed.size <= 240 * 1024) break;
+      q -= 0.06; dim -= 120;
     }
     const photoURL = await new Promise((resolve, reject) => {
       const r = new FileReader();
