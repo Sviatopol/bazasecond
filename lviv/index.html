@@ -747,9 +747,9 @@
       position: fixed; left: 50%; transform: translateX(-50%);
       bottom: calc(var(--nav-height) + var(--safe-bottom) + 16px);
       background: #323232; color: white; padding: 10px 16px;
-      border-radius: 8px; font-size: 14px; z-index: 200;
+      border-radius: 8px; font-size: 14px; z-index: 6000;
       opacity: 0; transition: opacity 0.2s; pointer-events: none;
-      white-space: nowrap; max-width: calc(100vw - 32px);
+      white-space: normal; text-align: center; width: max-content; max-width: calc(100vw - 32px);
     }
     #snackbar.show { opacity: 1; }
   /* ── Android App Banner ── */
@@ -838,6 +838,288 @@
       cursor: pointer; white-space: nowrap; flex-shrink: 0;
     }
     #cookie-accept-btn:active { opacity: 0.85; }
+    /* ── TREASURES screen ── */
+    #treasures-screen { background: var(--bg); }
+    #treasures-feed { padding: 12px 12px 24px; }
+
+    /* Auth bar */
+    #tr-auth-bar {
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 16px 6px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--card-border);
+      flex-shrink: 0;
+    }
+    #tr-user-avatar {
+      width: 30px; height: 30px; border-radius: 15px;
+      object-fit: cover; display: none; flex-shrink: 0;
+    }
+    #tr-user-name {
+      flex: 1; font-size: 13px; font-weight: 500;
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    #tr-sign-in-btn {
+      background: var(--green); color: white; border: none;
+      border-radius: 20px; padding: 6px 14px;
+      font-size: 13px; font-weight: 500; font-family: 'Roboto', sans-serif;
+      cursor: pointer; display: flex; align-items: center; gap: 6px;
+      white-space: nowrap; flex-shrink: 0;
+    }
+    #tr-sign-in-btn:active { opacity: 0.85; }
+    #tr-sign-out-btn {
+      background: none; border: 1px solid var(--card-border);
+      color: var(--outline); border-radius: 20px; padding: 5px 12px;
+      font-size: 12px; font-family: 'Roboto', sans-serif;
+      cursor: pointer; white-space: nowrap; flex-shrink: 0;
+    }
+    #tr-sign-out-btn:active { opacity: 0.75; }
+
+    /* Find card */
+    .find-card {
+      background: var(--surface);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+    .find-card-header {
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 12px 8px;
+    }
+    .find-author-avatar {
+      width: 32px; height: 32px; border-radius: 16px;
+      object-fit: cover; flex-shrink: 0;
+      background: var(--chip-bg);
+    }
+    .find-author-info { flex: 1; min-width: 0; }
+    .find-author-name {
+      font-size: 13px; font-weight: 500;
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .find-time { font-size: 11px; color: var(--outline); }
+    .find-photo {
+      width: 100%; height: auto; max-height: 380px; object-fit: cover;
+      display: block; background: #000; cursor: zoom-in;
+    }
+    .find-desc {
+      padding: 10px 12px 4px;
+      font-size: 14px; line-height: 1.5;
+    }
+    .find-store-link {
+      display: flex; align-items: center; gap: 6px;
+      padding: 4px 12px 8px;
+      font-size: 12px; color: var(--green);
+    }
+    .find-store-link svg { width: 13px; height: 13px; flex-shrink: 0; }
+    .find-actions {
+      display: flex; align-items: center;
+      padding: 2px 8px 8px;
+      border-top: 1px solid var(--card-border);
+      margin-top: 4px;
+    }
+    .like-btn {
+      display: flex; align-items: center; gap: 5px;
+      background: none; border: none; cursor: pointer;
+      color: var(--outline); font-size: 13px; font-weight: 500;
+      font-family: 'Roboto', sans-serif;
+      padding: 8px 10px; border-radius: 10px;
+      transition: color 0.15s;
+    }
+    .like-btn.liked { color: #E53935; }
+    .like-btn:active { background: rgba(255,255,255,0.06); }
+    .like-btn svg { width: 20px; height: 20px; }
+    .find-delete-btn {
+      margin-left: auto; background: none; border: none;
+      cursor: pointer; padding: 8px; color: var(--outline);
+      border-radius: 10px; display: flex; align-items: center;
+    }
+    .find-delete-btn:active { background: rgba(255,0,0,0.08); }
+    .find-delete-btn svg { width: 18px; height: 18px; }
+
+    /* Empty / loading states */
+    #tr-empty { text-align: center; padding: 60px 20px; color: var(--outline); font-size: 15px; display: none; }
+    #tr-loading { text-align: center; padding: 40px 20px; color: var(--outline); display: none; }
+    .tr-spinner {
+      width: 28px; height: 28px; border-radius: 50%;
+      border: 3px solid rgba(76,175,128,0.2);
+      border-top-color: var(--green);
+      animation: spin 0.8s linear infinite;
+      margin: 0 auto 12px;
+    }
+
+    /* Post modal */
+    #tr-post-modal {
+      display: none; position: fixed; inset: 0; z-index: 3000;
+      background: var(--bg); flex-direction: column;
+      overflow: hidden;
+    }
+    #tr-post-modal.open { display: flex; }
+    #tr-modal-header {
+      display: flex; align-items: center; gap: 8px;
+      padding: calc(env(safe-area-inset-top, 0px) + 10px) 16px 10px;
+      background: var(--appbar-bg);
+      border-bottom: 1px solid var(--card-border);
+      flex-shrink: 0;
+    }
+    #tr-modal-back {
+      background: none; border: none; cursor: pointer;
+      color: var(--appbar-fg); padding: 6px; border-radius: 8px;
+      display: flex; align-items: center; flex-shrink: 0;
+    }
+    #tr-modal-back:active { background: rgba(255,255,255,0.1); }
+    #tr-modal-title { flex: 1; font-size: 16px; font-weight: 600; }
+    #tr-modal-submit {
+      display: block; width: 100%; margin-top: 12px;
+      position: sticky; bottom: 0;
+      background: var(--green); color: white; border: none;
+      border-radius: 12px; padding: 14px 16px;
+      font-size: 15px; font-weight: 600; font-family: 'Roboto', sans-serif;
+      cursor: pointer; white-space: nowrap;
+      box-shadow: 0 -8px 12px -4px var(--bg);
+    }
+    #tr-modal-submit:disabled { opacity: 0.5; cursor: default; }
+    #tr-modal-body { flex: 1; overflow-y: auto; padding: 16px 16px calc(env(safe-area-inset-bottom, 0px) + 12px); }
+
+    /* Photo picker */
+    .photo-pick-area {
+      border: 2px dashed var(--card-border); border-radius: 14px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 32px 20px; cursor: pointer; gap: 8px;
+      transition: border-color 0.15s, background 0.15s;
+      margin-bottom: 14px;
+    }
+    .photo-pick-area:active, .photo-pick-area.has-photo { border-style: solid; border-color: var(--green); }
+    .photo-pick-area svg { color: var(--outline); }
+    .photo-pick-area .pp-hint { font-size: 13px; color: var(--outline); }
+    #photo-preview {
+      width: 100%; border-radius: 10px; object-fit: contain; background: #000;
+      max-height: 320px; display: none; margin-bottom: 14px;
+      cursor: pointer;
+    }
+    .char-count { font-size: 11px; color: var(--outline); text-align: right; margin-top: 3px; }
+
+    /* FAB for posting */
+    #tr-add-fab {
+      position: fixed;
+      right: 16px;
+      bottom: calc(var(--nav-height) + var(--safe-bottom) + 16px);
+      width: 56px; height: 56px;
+      background: var(--green); color: white;
+      border: none; border-radius: 16px;
+      display: none; align-items: center; justify-content: center;
+      cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+      z-index: 10; font-size: 28px; font-weight: 300;
+      transition: opacity 0.2s;
+    }
+    #tr-add-fab.visible { display: flex; }
+    #tr-add-fab:active { opacity: 0.8; }
+
+
+/* ── PROFILE modal ── */
+#tr-profile-modal { display:none; position:fixed; inset:0; z-index:4000; background:rgba(0,0,0,0.7); align-items:center; justify-content:center; padding:20px; }
+#tr-profile-modal.open { display:flex; }
+#tr-profile-box { background:var(--surface); border-radius:20px; padding:24px 20px; width:100%; max-width:360px; display:flex; flex-direction:column; gap:14px; }
+#tr-profile-box h3 { margin:0; font-size:17px; font-weight:700; }
+#tr-profile-box p { margin:0; font-size:13px; color:var(--outline); }
+#tr-profile-box input { background:var(--bg); border:1px solid var(--card-border); border-radius:10px; color:var(--on-surface); font-family:'Roboto',sans-serif; font-size:14px; padding:10px 12px; }
+#tr-profile-submit { background:var(--green); color:white; border:none; border-radius:20px; padding:10px; font-size:14px; font-weight:600; font-family:'Roboto',sans-serif; cursor:pointer; }
+#tr-profile-submit:disabled { opacity:0.4; cursor:default; }
+/* ── USER bottom sheet ── */
+#tr-user-sheet { display:none; position:fixed; inset:0; z-index:4000; }
+#tr-user-sheet.open { display:block; }
+#tr-user-sheet-bg { position:absolute; inset:0; background:rgba(0,0,0,0.5); }
+#tr-user-sheet-box { position:absolute; bottom:0; left:0; right:0; background:var(--surface); border-radius:20px 20px 0 0; padding:20px 20px calc(20px + var(--safe-bottom)); display:flex; flex-direction:column; align-items:center; gap:10px; }
+#tr-user-sheet-avatar { width:56px; height:56px; border-radius:28px; object-fit:cover; }
+#tr-user-sheet-nick { font-size:17px; font-weight:700; }
+#tr-user-sheet-ig { color:var(--green); font-size:14px; text-decoration:none; }
+#tr-user-sheet-close { margin-top:6px; background:none; border:1px solid var(--card-border); border-radius:20px; padding:8px 24px; color:var(--outline); font-size:13px; font-family:'Roboto',sans-serif; cursor:pointer; }
+/* ── Share btn ── */
+.share-btn { display:flex; align-items:center; gap:6px; background:none; border:none; cursor:pointer; color:var(--outline); font-size:14px; font-weight:500; font-family:'Roboto',sans-serif; padding:11px 14px; min-height:44px; border-radius:10px; }
+#tr-share-sheet { position:fixed; inset:0; z-index:5500; display:none; }
+#tr-share-sheet.open { display:block; }
+#tr-share-bg { position:absolute; inset:0; background:rgba(0,0,0,0.5); }
+#tr-share-box { position:absolute; left:0; right:0; bottom:0; background:var(--surface); border-radius:18px 18px 0 0; padding:16px 16px calc(env(safe-area-inset-bottom,0px) + 16px); max-width:520px; margin:0 auto; }
+#tr-share-title { font-size:15px; font-weight:600; margin-bottom:8px; }
+#tr-share-box button { display:block; width:100%; text-align:left; background:none; border:none; border-top:1px solid var(--card-border); color:inherit; font:inherit; font-size:15px; padding:14px 4px; cursor:pointer; }
+#tr-share-box button:active { background:rgba(255,255,255,0.06); }
+.share-btn svg { width:16px; height:16px; }
+
+/* ── Treasures v2 ── */
+#treasures-screen .find-author-click { display:flex; align-items:center; gap:10px; flex:1; min-width:0; cursor:pointer; }
+.find-author-letter { display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:600; }
+.find-author-name.deleted, .comment-nick.deleted { color: var(--outline); font-style: italic; font-weight: 400; }
+.find-ig-row { padding: 0 12px 6px; font-size: 13px; color: var(--outline); }
+.find-ig { color: var(--green); text-decoration: none; font-weight: 500; }
+.find-price { padding: 2px 12px 4px; font-size: 15px; font-weight: 700; color: var(--green); }
+.find-store-link.clickable { cursor: pointer; }
+.find-store-link.clickable span:nth-child(2) { text-decoration: underline; text-underline-offset: 2px; }
+.find-store-link .go { margin-left: auto; font-size: 11px; opacity: 0.8; }
+#tr-more { display:block; margin:16px auto; padding:10px 24px; border-radius:20px; border:1px solid var(--outline); background:transparent; color:inherit; font:inherit; cursor:pointer; }
+#tr-more:disabled { opacity:0.5; }
+#tr-linked { padding: 12px 12px 0; }
+.tr-linked-head { display:flex; align-items:center; justify-content:space-between; font-size:12px; color:var(--outline); margin-bottom:8px; }
+.tr-linked-head button { background:none; border:1px solid var(--card-border); border-radius:14px; padding:4px 10px; color:var(--outline); font:inherit; font-size:12px; cursor:pointer; }
+#tr-auth-bar.signed-in #tr-user-name, #tr-auth-bar.signed-in #tr-user-avatar { cursor: pointer; }
+#tr-auth-bar.signed-in #tr-user-name::after { content: ' ▾'; color: var(--outline); }
+/* comments */
+.find-comments { border-top: 1px solid var(--card-border); padding: 8px 12px 12px; }
+.find-actions button > * { pointer-events: none; }
+.find-card.find-highlight { outline: 2px solid var(--green); outline-offset: -2px; transition: outline-color .6s; }
+#tr-lightbox { position:fixed; inset:0; z-index:5600; background:rgba(0,0,0,0.92); display:none; align-items:center; justify-content:center; cursor:zoom-out; }
+#tr-lightbox.open { display:flex; }
+#tr-lightbox img { max-width:100%; max-height:100%; object-fit:contain; }
+#tr-lightbox-x { position:absolute; top:calc(env(safe-area-inset-top,0px) + 12px); right:12px; width:44px; height:44px; border-radius:50%; background:rgba(255,255,255,0.18); color:#fff; font-size:22px; line-height:44px; text-align:center; pointer-events:none; }
+.comment { padding: 6px 0; }
+.comment.reply { margin-left: 18px; padding-left: 10px; border-left: 2px solid var(--card-border); }
+.comment-acts { display:flex; gap:14px; margin-top:2px; }
+.comment-reply, .comment-thread { background:none; border:none; color:var(--outline); font:inherit; font-size:12px; cursor:pointer; padding:4px 0; }
+.comment-thread { color: var(--green); }
+.reply-form { display:flex; gap:8px; margin:6px 0 4px 18px; }
+.comment-head { display:flex; align-items:center; gap:8px; font-size:12px; }
+.comment-nick { font-weight:600; cursor:pointer; }
+.comment-time { color: var(--outline); }
+.comment-del { margin-left:auto; background:none; border:none; color:var(--outline); cursor:pointer; padding:2px 6px; }
+.comment-text { font-size:13px; line-height:1.4; margin-top:2px; word-break: break-word; }
+.comments-empty { font-size:12px; color:var(--outline); padding:4px 0; }
+.comment-more, .comment-login { background:none; border:none; color:var(--green); font:inherit; font-size:13px; cursor:pointer; padding:6px 0; }
+.comment-form { display:flex; gap:8px; margin-top:8px; }
+.comment-input { flex:1; background:var(--bg); border:1px solid var(--card-border); border-radius:18px; color:var(--on-surface); font-family:'Roboto',sans-serif; font-size:13px; padding:8px 12px; min-width:0; }
+.comment-send { background:var(--green); color:#fff; border:none; border-radius:18px; padding:8px 14px; font:inherit; font-size:13px; font-weight:600; cursor:pointer; }
+/* post form */
+#tr-store-results { max-height:220px; overflow-y:auto; margin-top:6px; border:1px solid var(--card-border); border-radius:10px; }
+.tr-store-row { padding:9px 12px; border-bottom:1px solid var(--card-border); cursor:pointer; }
+.tr-store-row:last-child { border-bottom:none; }
+.tr-store-row:active { background: rgba(255,255,255,0.06); }
+.tr-store-addr { font-size:13px; font-weight:500; }
+.tr-store-meta { font-size:11px; color:var(--outline); }
+.tr-store-more { padding:9px 12px; font-size:12px; color:var(--outline); }
+#tr-store-chosen { align-items:center; gap:8px; background:var(--chip-bg); border-radius:10px; padding:9px 12px; font-size:13px; }
+#tr-store-chosen-text { flex:1; }
+#tr-store-clear { background:none; border:none; color:var(--outline); cursor:pointer; font-size:14px; }
+.tr-link-btn { background:none; border:none; color:var(--green); font:inherit; font-size:13px; cursor:pointer; padding:8px 0 0; }
+.tr-price-row { display:flex; gap:8px; }
+.tr-price-row .form-input { flex:1; min-width:0; }
+.tr-price-row .form-select { width:110px; flex-shrink:0; }
+.tr-toggle-row { display:flex; align-items:center; gap:10px; font-size:14px; cursor:pointer; }
+.tr-toggle-row input { width:18px; height:18px; accent-color: var(--green); }
+/* back fab */
+#tr-back-fab { display:none; position:fixed; left:50%; transform:translateX(-50%); bottom:calc(var(--nav-height) + var(--safe-bottom) + 16px); z-index:20; background:var(--green); color:#fff; border:none; border-radius:22px; padding:11px 18px; font:inherit; font-size:14px; font-weight:600; box-shadow:0 4px 12px rgba(0,0,0,0.3); cursor:pointer; }
+#tr-back-fab.visible { display:block; }
+/* profile menu + delete modal */
+#tr-menu-sheet { display:none; position:fixed; inset:0; z-index:4000; }
+#tr-menu-sheet.open { display:block; }
+#tr-menu-bg { position:absolute; inset:0; background:rgba(0,0,0,0.5); }
+#tr-menu-box { position:absolute; bottom:0; left:0; right:0; background:var(--surface); border-radius:20px 20px 0 0; padding:16px 16px calc(16px + var(--safe-bottom)); display:flex; flex-direction:column; gap:8px; }
+#tr-menu-title { font-size:16px; font-weight:700; text-align:center; padding-bottom:6px; }
+#tr-menu-box button { background:var(--bg); border:1px solid var(--card-border); border-radius:12px; padding:12px; color:inherit; font:inherit; font-size:14px; cursor:pointer; }
+#tr-menu-box button.danger { color:#E53935; }
+#tr-delete-modal { display:none; position:fixed; inset:0; z-index:4100; background:rgba(0,0,0,0.7); align-items:center; justify-content:center; padding:20px; }
+#tr-delete-modal.open { display:flex; }
+#tr-delete-box { background:var(--surface); border-radius:20px; padding:22px 20px; width:100%; max-width:360px; display:flex; flex-direction:column; gap:14px; }
+#tr-delete-box h3 { margin:0; font-size:17px; font-weight:700; }
+#tr-delete-box p { margin:0; font-size:13px; color:var(--outline); line-height:1.45; }
+#tr-delete-confirm { background:#E53935; color:#fff; border:none; border-radius:20px; padding:10px; font:inherit; font-size:14px; font-weight:600; cursor:pointer; }
+#tr-delete-cancel, #tr-profile-cancel { background:none; border:1px solid var(--card-border); border-radius:20px; padding:9px; color:var(--outline); font:inherit; font-size:14px; cursor:pointer; }
   </style>
   <script>
     if ('serviceWorker' in navigator) {
@@ -2562,6 +2844,25 @@
         </div>
       </div>
     </div>
+    <!-- Treasures screen -->
+    <div id="treasures-screen" class="screen">
+      <div id="tr-auth-bar">
+        <img id="tr-user-avatar" src="" alt="" />
+        <span id="tr-user-name">Увійдіть, щоб ділитись знахідками</span>
+        <button id="tr-sign-in-btn" onclick="trSignIn()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          Увійти
+        </button>
+        <button id="tr-sign-out-btn" style="display:none;" onclick="trSignOut()">Вийти</button>
+      </div>
+      <div id="tr-loading" style="display:block;">
+        <div class="tr-spinner"></div>
+        Завантаження…
+      </div>
+      <div id="tr-empty">Поки тут порожньо.<br>Поділіться першою знахідкою! 🎁</div>
+      <div id="tr-linked" style="display:none;"></div>
+      <div id="treasures-feed"></div>
+    </div>
   </div>
 
   <!-- Privacy screen (overlay) -->
@@ -2602,6 +2903,23 @@
       <svg class="nav-icon-outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
       <svg class="nav-icon-filled" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
       Інфо
+    </button>
+    <button class="nav-item" id="nav-treasures" onclick="switchTab('treasures')">
+      <!-- chest outline (inactive) -->
+      <svg class="nav-icon-outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <rect x="2" y="9" width="20" height="13" rx="2"/>
+        <path d="M2 9V7a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v2"/>
+        <path d="M9 13h6"/>
+        <line x1="12" y1="2" x2="12" y2="5"/>
+      </svg>
+      <!-- chest filled (active) -->
+      <svg class="nav-icon-filled" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <rect x="2" y="9" width="20" height="13" rx="2" fill="currentColor" stroke="none"/>
+        <path d="M2 9V7a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+        <path d="M9 13h6" stroke="white" stroke-width="2.2" stroke-linecap="round"/>
+        <line x1="12" y1="2" x2="12" y2="5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      Скарби
     </button>
   </nav>
 </div>
@@ -2681,7 +2999,111 @@
   <div id="suggest-new-content" class="suggest-sheet-scroll"></div>
 </div>
 
+<!-- Treasures Add FAB -->
+<button id="tr-add-fab">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+</button>
+
+<!-- Post Find Modal -->
+<div id="tr-post-modal">
+  <div id="tr-modal-header">
+    <button id="tr-modal-back">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
+    <span id="tr-modal-title">Поділитись знахідкою</span>
+  </div>
+  <div id="tr-modal-body">
+    <input type="file" id="tr-photo-input" accept="image/*" style="display:none;" id="tr-photo-input-handler">
+    <img id="photo-preview" src="" alt="">
+    <div class="photo-pick-area" id="photo-pick-area">
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5" fill="currentColor" stroke="none"/><polyline points="21 15 16 10 5 21"/></svg>
+      <span class="pp-hint">Натисніть, щоб вибрати фото</span>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Опис знахідки *</label>
+      <textarea class="form-textarea" id="tr-desc" maxlength="500" placeholder="Розкажіть про свою знахідку"></textarea>
+      <div class="char-count"><span id="tr-char">0</span>/500</div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Магазин, в якому знайшли річ (необов'язково)</label>
+      <div id="tr-store-chosen" style="display:none;">
+        <span id="tr-store-chosen-text"></span>
+        <button type="button" id="tr-store-clear" aria-label="Прибрати">✕</button>
+      </div>
+      <div id="tr-store-picker">
+        <input class="form-input" id="tr-store-search" type="text" placeholder="Пошук за адресою, містом, мережею…" autocomplete="off">
+        <div id="tr-store-results"></div>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Ціна (необов'язково)</label>
+      <div class="tr-price-row">
+        <input class="form-input" id="tr-price" type="number" inputmode="decimal" min="0" max="10000000" step="any" placeholder="0">
+        <select class="form-select" id="tr-currency">
+          <option value="UAH">₴ грн</option>
+          <option value="EUR">€ євро</option>
+          <option value="USD">$ долар</option>
+          <option value="PLN">zł злотий</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="tr-toggle-row"><input type="checkbox" id="tr-show-ig" disabled><span id="tr-ig-text">Показувати мій Instagram</span></label>
+      <button type="button" id="tr-ig-add-btn" class="tr-link-btn" style="display:none;">Додати Instagram у профіль</button>
+    </div>
+    <button id="tr-modal-submit" disabled>Опублікувати</button>
+  </div>
+</div>
+
+<!-- Back to treasure (shown on map after jumping from a find) -->
+<button id="tr-back-fab">← До скарбів</button>
+
+<!-- Profile menu -->
+<div id="tr-menu-sheet">
+  <div id="tr-menu-bg"></div>
+  <div id="tr-menu-box">
+    <div id="tr-menu-title"></div>
+    <button id="tr-menu-edit">Редагувати Instagram</button>
+    <button id="tr-menu-delete" class="danger">Видалити профіль</button>
+    <button id="tr-menu-close">Закрити</button>
+  </div>
+</div>
+
+<!-- Delete profile confirm -->
+<div id="tr-delete-modal">
+  <div id="tr-delete-box">
+    <h3>Видалити профіль?</h3>
+    <p>Нікнейм, фото й Instagram буде видалено. Якщо залишити знахідки й коментарі, вони показуватимуться як «Користувач видалив профіль». Google попросить підтвердити вхід.</p>
+    <label class="tr-toggle-row"><input type="checkbox" id="tr-delete-posts"><span>Видалити також усі мої знахідки й коментарі</span></label>
+    <button id="tr-delete-confirm">Видалити профіль</button>
+    <button id="tr-delete-cancel">Скасувати</button>
+  </div>
+</div>
+
 <!-- Snackbar -->
+<!-- Profile setup modal -->
+<div id="tr-profile-modal">
+  <div id="tr-profile-box">
+    <h3 id="tr-profile-title">Ласкаво просимо! 👋</h3>
+    <p id="tr-profile-text">Вкажіть нікнейм для відображення у знахідках</p>
+    <input id="tr-profile-nick" type="text" placeholder="Нікнейм *" maxlength="30">
+    <input id="tr-profile-ig" type="text" placeholder="Instagram (необов'язково, напр. @username)" maxlength="60">
+    <button id="tr-profile-submit" disabled>Зберегти і продовжити</button>
+    <button id="tr-profile-cancel" style="display:none;">Скасувати</button>
+  </div>
+</div>
+
+<!-- User info bottom sheet -->
+<div id="tr-user-sheet">
+  <div id="tr-user-sheet-bg" onclick="trCloseUserSheet()"></div>
+  <div id="tr-user-sheet-box">
+    <img id="tr-user-sheet-avatar" src="" alt="">
+    <div id="tr-user-sheet-nick"></div>
+    <a id="tr-user-sheet-ig" href="#" target="_blank" rel="noopener" style="display:none"></a>
+    <button id="tr-user-sheet-close" onclick="trCloseUserSheet()">Закрити</button>
+  </div>
+</div>
+
 <div id="snackbar"></div>
 
 <!-- Suggest FAB (list screen) -->
@@ -2831,6 +3253,8 @@ function updateAppbarHeight() {
   tryGetLocation();
   switchTab('map');
   handleDeepLink();
+  window._appReady = true;
+  if (window.trHandleFindLink) window.trHandleFindLink();
 })();
 
 function injectJsonLd() {
@@ -3218,7 +3642,9 @@ function clearSearch() {
 // ── Tabs ───────────────────────────────────────────────────────────────────
 function switchTab(tab) {
   currentTab = tab;
-  ['list','map','favs','info'].forEach(t => {
+  const _trBack = document.getElementById('tr-back-fab');
+  if (_trBack && tab !== 'map') _trBack.classList.remove('visible');
+  ['list','map','favs','info','treasures'].forEach(t => {
     const screen = document.getElementById(`${t}-screen`);
     const navBtn = document.getElementById(`nav-${t}`);
     if (screen) screen.classList.toggle('active', t === tab);
@@ -3229,12 +3655,15 @@ function switchTab(tab) {
   document.getElementById('app').classList.toggle('list-active', tab === 'list');
   // FAB: visible on list tab only
   document.getElementById('near-me-fab').classList.toggle('hidden', tab !== 'list');
+  // Treasures FAB
+  const trFab = document.getElementById('tr-add-fab');
+  if (trFab) trFab.classList.toggle('visible', tab === 'treasures');
   // Filters: visible only on list + map
   document.getElementById('filters').style.display = (tab === 'list' || tab === 'map') ? 'flex' : 'none';
-  // AppBar: hide title row on list too (title gone), show only on favs/info
-  const titles = { list: 'Секонд-хенди в Україні', map: 'Карта', favs: 'Обрані', info: 'Інфо' };
-  document.getElementById('appbar-title').textContent = titles[tab];
-  document.getElementById('appbar-top').style.display = (tab === 'favs' || tab === 'info') ? 'flex' : 'none';
+  // AppBar: hide title row on list too (title gone), show only on favs/info/treasures
+  const titles = { list: 'Секонд-хенди в Україні', map: 'Карта', favs: 'Обрані', info: 'Інфо', treasures: 'Скарби' };
+  document.getElementById('appbar-title').textContent = titles[tab] || '';
+  document.getElementById('appbar-top').style.display = (tab === 'favs' || tab === 'info' || tab === 'treasures') ? 'flex' : 'none';
   document.getElementById('suggest-new-btn').style.display = 'none';
   // Suggest FAB on map (bottom-right)
   const suggestMapFab = document.getElementById('suggest-map-fab');
@@ -3245,6 +3674,7 @@ function switchTab(tab) {
   setTimeout(updateAppbarHeight, 50);
   if (tab === 'map') { setTimeout(() => mainMap && mainMap.invalidateSize(), 100); renderMap(); }
   if (tab === 'favs') renderFavs();
+  if (tab === 'treasures') trInitIfNeeded();
 }
 
 // Перехід з списку/обраних на карту з фокусом на магазині (як onStoreTap у Flutter)
@@ -3821,7 +4251,7 @@ function handleDeepLink() {
 
 // ── Snackbar ───────────────────────────────────────────────────────────────
 let snackTimer;
-function showSnackbar(msg) {
+window.showSnackbar = function showSnackbar(msg) {
   const el = document.getElementById('snackbar');
   el.textContent = msg; el.classList.add('show');
   clearTimeout(snackTimer);
@@ -4053,6 +4483,1214 @@ function onMapSearchInput(val) {
     var b = document.getElementById('cookie-banner');
     if (b) b.classList.add('hidden');
   }
+</script>
+<!-- ═══════════════════════════════════════════════════════════════
+     TREASURES — Firebase Auth + Firestore + Storage
+═══════════════════════════════════════════════════════════════ -->
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
+import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged,
+         reauthenticateWithPopup, deleteUser }
+  from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
+import {
+  getFirestore, collection, collectionGroup, getDocs, doc, updateDoc, deleteDoc,
+  query, orderBy, limit, getDoc, setDoc, arrayUnion, arrayRemove, where, startAfter,
+  writeBatch, increment, serverTimestamp
+} from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBFoCakXBAYiQJbPAbyOrB1fJSXrEeGbKM",
+  authDomain: "secondhand-ua.firebaseapp.com",
+  projectId: "secondhand-ua",
+  storageBucket: "secondhand-ua.firebasestorage.app",
+  messagingSenderId: "189691090783",
+  appId: "1:189691090783:web:85c86f7ae2d583ab7788ea"
+};
+
+// ── Admin UID (скопіюй зі свого входу: рядок "[bazasecond] your uid" у Console) ──
+const ADMIN_UID = 'DFqwshOlX8Nkxchc73YfKuOQ17A2';
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const SITE_URL = /(^|\.)bazasecond\.com\.ua$/.test(location.hostname) ? 'https://bazasecond.com.ua' : location.origin;
+const TR_PAGE = 10;
+const TR_COMMENTS_PAGE = 10;
+const TR_RATE_LIMIT = 10;            // знахідок
+const TR_RATE_WINDOW = 3600000;      // за годину (мс)
+const TR_CURRENCIES = { UAH: '₴', EUR: '€', USD: '$', PLN: 'zł' };
+
+const byId = id => document.getElementById(id);
+
+// ── State ──────────────────────────────────────────────────────────
+let trCurrentUser = null;
+let trFinds = [];
+let trLinked = null;
+let trLastDoc = null, trHasMore = false, trLoadingMore = false;
+let trInitialized = false;
+let trFeedPromise = null;
+let trPhotoFile = null;
+let trPosting = false;
+let trLinkHandled = false;
+let trStoreSel = null;               // { id, key, label }
+let trProfileMode = 'first';         // 'first' | 'edit'
+let trLastCommentAt = 0;
+const trProfileCache = {};           // uid -> profile | { deleted:true } | { error:true }
+const trComments = {};               // findId -> { open, loaded, items, last, hasMore, loading }
+
+// ── Helpers ────────────────────────────────────────────────────────
+function trNormIg(raw) {
+  let v = String(raw || '').trim();
+  if (!v) return { ok: true, value: null };
+  v = v.replace(/^https?:\/\/(www\.)?instagram\.com\//i, '').replace(/[/?#].*$/, '').replace(/^@/, '');
+  if (!/^[A-Za-z0-9._]{1,30}$/.test(v)) return { ok: false };
+  return { ok: true, value: '@' + v };
+}
+
+function trTimeAgo(ts) {
+  if (!ts) return '';
+  const diff = Date.now() - ts;
+  const min = Math.floor(diff / 60000);
+  if (min < 1) return 'щойно';
+  if (min < 60) return min + ' хв тому';
+  const h = Math.floor(min / 60);
+  if (h < 24) return h + ' год тому';
+  const d = Math.floor(h / 24);
+  if (d < 7) return d + ' дн тому';
+  return new Date(ts).toLocaleDateString('uk-UA');
+}
+
+function trFindById(id) {
+  return trFinds.find(f => f.id === id) || (trLinked && trLinked.id === id ? trLinked : null);
+}
+
+function trNormalizeFind(id, data) {
+  const f = { id, ...data };
+  if (!Array.isArray(f.likes)) f.likes = [];
+  return f;
+}
+
+// ── Profiles ───────────────────────────────────────────────────────
+async function trGetProfile(uid, force) {
+  if (!force && trProfileCache[uid]) return trProfileCache[uid];
+  try {
+    const snap = await getDoc(doc(db, 'users', uid));
+    const p = snap.exists() ? snap.data() : { deleted: true };
+    trProfileCache[uid] = p;
+    return p;
+  } catch (e) {
+    console.error('[bazasecond] profile read error', e);
+    return { error: true };
+  }
+}
+
+async function trPrefetchProfiles(list) {
+  const uids = [...new Set(list.map(x => x.uid).filter(Boolean))];
+  await Promise.all(uids.map(u => trGetProfile(u)));
+}
+
+function trAuthorView(uid, legacy) {
+  const p = trProfileCache[uid];
+  if (p && p.nick) return { name: p.nick, photo: p.photo || '', ig: p.ig || '', deleted: false };
+  if (p && p.deleted) return { name: 'Користувач видалив профіль', photo: '', ig: '', deleted: true };
+  const name = (legacy && (legacy.nick || legacy.authorName)) || 'Користувач';
+  return { name, photo: '', ig: '', deleted: false };
+}
+
+window.trOpenProfile = function(mode) {
+  if (!trCurrentUser) return;
+  trProfileMode = mode;
+  const p = trProfileCache[trCurrentUser.uid] || {};
+  byId('tr-profile-nick').value = p.nick || '';
+  byId('tr-profile-ig').value = p.ig || '';
+  const edit = mode === 'edit';
+  byId('tr-profile-nick').disabled = edit;
+  byId('tr-profile-nick').style.display = edit ? 'none' : '';
+  byId('tr-profile-title').textContent = edit ? 'Мій Instagram' : 'Ласкаво просимо! 👋';
+  byId('tr-profile-text').textContent = edit
+    ? 'Додайте або змініть свій Instagram.'
+    : 'Вкажіть нікнейм для відображення у знахідках';
+  byId('tr-profile-submit').textContent = edit ? 'Зберегти' : 'Зберегти і продовжити';
+  byId('tr-profile-submit').disabled = !byId('tr-profile-nick').value.trim();
+  byId('tr-profile-cancel').style.display = edit ? 'block' : 'none';
+  byId('tr-profile-modal').classList.add('open');
+};
+
+async function trEnsureNickClaim(uid, nick) {
+  if (!nick) return;
+  try {
+    const r = doc(db, 'nicks', nick.toLowerCase());
+    const sn = await getDoc(r);
+    if (!sn.exists()) await setDoc(r, { uid });
+  } catch (e) { console.warn('[bazasecond] nick claim skipped', e.code || e); }
+}
+
+window.trSaveProfile = async function() {
+  if (!trCurrentUser) return;
+  const existing = trProfileCache[trCurrentUser.uid] || {};
+  const nick = (trProfileMode === 'edit' && existing.nick) ? existing.nick : byId('tr-profile-nick').value.trim();
+  if (!nick) return;
+  const ig = trNormIg(byId('tr-profile-ig').value);
+  if (!ig.ok) { showSnackbar('Instagram: лише літери, цифри, крапка й підкреслення'); return; }
+  const btn = byId('tr-profile-submit');
+  btn.disabled = true; btn.textContent = 'Збереження…';
+  try {
+    const data = { nick, ig: ig.value };
+    if (trCurrentUser.photoURL) data.photo = trCurrentUser.photoURL;
+    const uid = trCurrentUser.uid;
+    if (existing.nick) {
+      await setDoc(doc(db, 'users', uid), data, { merge: true });
+      trEnsureNickClaim(uid, nick);
+    } else {
+      const key = nick.toLowerCase();
+      if (nick.includes('/') || key === '.' || key === '..' || /^__.*__$/.test(key)) {
+        showSnackbar('Нікнейм не може містити «/» або мати такий вигляд');
+        return;
+      }
+      const nref = doc(db, 'nicks', key);
+      const ns = await getDoc(nref);
+      if (ns.exists() && ns.data().uid !== uid) {
+        showSnackbar('Нікнейм «' + nick + '» уже зайнятий. Оберіть інший');
+        return;
+      }
+      const b = writeBatch(db);
+      if (!ns.exists()) b.set(nref, { uid });
+      b.set(doc(db, 'users', uid), data, { merge: true });
+      try { await b.commit(); }
+      catch (e) {
+        if (e.code === 'permission-denied') { showSnackbar('Не вдалося зберегти: нікнейм, імовірно, щойно зайняли. Спробуйте інший'); return; }
+        throw e;
+      }
+    }
+    trProfileCache[trCurrentUser.uid] = { ...(trProfileCache[trCurrentUser.uid] || {}), ...data };
+    byId('tr-profile-modal').classList.remove('open');
+    trUpdateAuthBar();
+    trRefreshIgControls();
+    if (trInitialized) trRenderFeed();
+    trRenderLinked();
+    showSnackbar('Профіль збережено ✓');
+  } catch (e) {
+    console.error('[bazasecond] save profile error', e);
+    showSnackbar('Помилка збереження: ' + (e.code || e.message || 'спробуйте ще раз'));
+  } finally {
+    btn.disabled = !byId('tr-profile-nick').value.trim();
+    btn.textContent = trProfileMode === 'edit' ? 'Зберегти' : 'Зберегти і продовжити';
+  }
+};
+
+window.trShowUserSheet = async function(uid) {
+  await trGetProfile(uid);
+  const v = trAuthorView(uid, null);
+  byId('tr-user-sheet-avatar').src = v.photo || '';
+  byId('tr-user-sheet-avatar').style.visibility = v.photo ? 'visible' : 'hidden';
+  byId('tr-user-sheet-nick').textContent = v.name;
+  const igEl = byId('tr-user-sheet-ig');
+  if (v.ig) {
+    igEl.textContent = v.ig;
+    igEl.href = 'https://www.instagram.com/' + v.ig.replace('@', '') + '/';
+    igEl.style.display = 'block';
+  } else {
+    igEl.style.display = 'none';
+  }
+  byId('tr-user-sheet').classList.add('open');
+};
+window.trCloseUserSheet = function() { byId('tr-user-sheet').classList.remove('open'); };
+
+// ── Auth bar / menu ────────────────────────────────────────────────
+function trUpdateAuthBar() {
+  const bar = byId('tr-auth-bar');
+  const avatar = byId('tr-user-avatar');
+  const name = byId('tr-user-name');
+  const signInBtn = byId('tr-sign-in-btn');
+  const signOutBtn = byId('tr-sign-out-btn');
+  const user = trCurrentUser;
+  bar.classList.toggle('signed-in', !!user);
+  if (user) {
+    const p = trProfileCache[user.uid] || {};
+    const photo = p.photo || user.photoURL;
+    if (photo) { avatar.src = photo; avatar.style.display = 'block'; }
+    name.textContent = p.nick || 'Вкажіть нікнейм…';
+    signInBtn.style.display = 'none';
+    signOutBtn.style.display = 'inline-block';
+  } else {
+    avatar.style.display = 'none';
+    name.textContent = 'Увійдіть, щоб ділитись знахідками';
+    signInBtn.style.display = 'flex';
+    signOutBtn.style.display = 'none';
+  }
+}
+
+function trOpenMenu() {
+  if (!trCurrentUser) return;
+  const p = trProfileCache[trCurrentUser.uid] || {};
+  byId('tr-menu-title').textContent = p.nick || 'Мій профіль';
+  byId('tr-menu-sheet').classList.add('open');
+}
+function trCloseMenu() { byId('tr-menu-sheet').classList.remove('open'); }
+
+async function trDeleteProfile(alsoContent) {
+  const user = trCurrentUser;
+  if (!user) return;
+  const btn = byId('tr-delete-confirm');
+  btn.disabled = true; btn.textContent = 'Видалення…';
+  try {
+    try {
+      await reauthenticateWithPopup(user, new GoogleAuthProvider());
+    } catch (e) {
+      if (e.code !== 'auth/popup-closed-by-user' && e.code !== 'auth/cancelled-popup-request') {
+        showSnackbar('Не вдалося підтвердити вхід: ' + (e.code || e.message));
+      }
+      return;
+    }
+    if (alsoContent) {
+      // 1) мої коментарі під будь-якими постами
+      try {
+        const cs = await getDocs(query(collectionGroup(db, 'comments'), where('uid', '==', user.uid)));
+        for (const d of cs.docs) {
+          const parent = d.ref.parent.parent;
+          try {
+            const b = writeBatch(db);
+            b.delete(d.ref);
+            if (parent) b.update(parent, { commentCount: increment(-1) });
+            await b.commit();
+          } catch { try { await deleteDoc(d.ref); } catch {} }
+        }
+      } catch (e) {
+        console.warn('[bazasecond] не вдалося видалити коментарі (потрібен індекс collection group "comments.uid"):', e);
+      }
+      // 2) мої знахідки
+      const ps = await getDocs(query(collection(db, 'finds'), where('uid', '==', user.uid)));
+      for (const d of ps.docs) await trPurgeFind(d.id);
+    }
+    const myNick = (trProfileCache[user.uid] || {}).nick;
+    await deleteDoc(doc(db, 'users', user.uid));
+    if (myNick) { try { await deleteDoc(doc(db, 'nicks', myNick.toLowerCase())); } catch (e) { console.warn('[bazasecond] nick release failed', e); } }
+    trProfileCache[user.uid] = { deleted: true };
+    await deleteUser(user);
+    byId('tr-delete-modal').classList.remove('open');
+    showSnackbar('Профіль видалено');
+    trLoadFinds();
+  } catch (e) {
+    console.error('[bazasecond] delete profile error', e);
+    showSnackbar('Помилка видалення профілю: ' + (e.code || e.message));
+  } finally {
+    btn.disabled = false; btn.textContent = 'Видалити профіль';
+  }
+}
+
+// ── Sign in / out / init ───────────────────────────────────────────
+window.trSignIn = async function() {
+  try {
+    await signInWithPopup(auth, new GoogleAuthProvider());
+  } catch (e) {
+    if (e.code !== 'auth/popup-closed-by-user') showSnackbar('Помилка входу: ' + (e.message || e.code));
+  }
+};
+window.trSignOut = async function() { await signOut(auth); };
+
+window.trInitIfNeeded = function() {
+  if (!trInitialized) { trInitialized = true; trFeedPromise = trLoadFinds(); }
+  if (window._trNeedsProfile && trCurrentUser) {
+    window._trNeedsProfile = false;
+    window.trOpenProfile('first');
+  }
+};
+
+// ── Post modal ─────────────────────────────────────────────────────
+window.trOpenPostModal = async function() {
+  if (!trCurrentUser) { showSnackbar('Увійдіть, щоб поділитись знахідкою'); return; }
+  const p = await trGetProfile(trCurrentUser.uid);
+  if (!p.nick) { window.trOpenProfile('first'); return; }
+  trRefreshIgControls();
+  trRenderStoreList();
+  byId('tr-post-modal').classList.add('open');
+};
+
+window.trClosePostModal = function() {
+  byId('tr-post-modal').classList.remove('open');
+  trPhotoFile = null;
+  byId('tr-photo-input').value = '';
+  byId('photo-preview').style.display = 'none';
+  byId('photo-pick-area').style.display = 'flex';
+  byId('photo-pick-area').classList.remove('has-photo');
+  byId('tr-desc').value = '';
+  byId('tr-char').textContent = '0';
+  byId('tr-price').value = '';
+  byId('tr-currency').value = 'UAH';
+  byId('tr-show-ig')._touched = false;
+  trClearStore();
+  byId('tr-store-search').value = '';
+  byId('tr-modal-submit').disabled = true;
+};
+
+function trRefreshIgControls() {
+  const p = trCurrentUser ? (trProfileCache[trCurrentUser.uid] || {}) : {};
+  const cb = byId('tr-show-ig'), txt = byId('tr-ig-text'), add = byId('tr-ig-add-btn');
+  if (p.ig) {
+    cb.disabled = false;
+    if (!cb._touched) cb.checked = true;
+    txt.textContent = 'Показувати мій Instagram: ' + p.ig;
+    add.style.display = 'none';
+  } else {
+    cb.checked = false; cb.disabled = true;
+    txt.textContent = 'Показувати мій Instagram';
+    add.style.display = 'inline-block';
+  }
+}
+
+// Store picker (search works like the map search)
+function trRenderStoreList() {
+  const box = byId('tr-store-results');
+  const q = normalizeForSearch(byId('tr-store-search').value.trim());
+  let stores = Object.values(allData || {}).flat();
+  if (q) {
+    stores = stores.filter(s => normalizeForSearch([s.address, s.city, s.network, s.updateDay, s.dayLabel, s.luxDay].join(' ')).includes(q));
+  } else if (typeof currentCity !== 'undefined' && currentCity) {
+    stores = stores.filter(s => s.city === currentCity);
+  }
+  const total = stores.length;
+  stores = stores.slice(0, 40);
+  let html = stores.map((s, i) =>
+    `<div class="tr-store-row" data-idx="${i}"><div class="tr-store-addr">${esc(s.address)}</div><div class="tr-store-meta">${esc(s.city)}${s.network ? ' · ' + esc(s.network) : ''}</div></div>`
+  ).join('');
+  if (total > 40) html += `<div class="tr-store-more">Показано 40 з ${total}. Уточніть пошук</div>`;
+  const raw = byId('tr-store-search').value.trim();
+  if (raw) html += `<div class="tr-store-row tr-store-use" data-use="1"><div class="tr-store-addr">Використати «${esc(raw.slice(0, 150))}»</div><div class="tr-store-meta">${total ? '' : 'Нічого не знайдено'}</div></div>`;
+  else if (!html) html = '<div class="tr-store-more">Нічого не знайдено</div>';
+  box.innerHTML = html;
+  box._items = stores;
+}
+
+function trSelectStore(s) {
+  const idNum = s.id != null ? Number(s.id) : NaN;
+  trStoreSel = { id: Number.isInteger(idNum) ? idNum : null, key: favKey(s.city, s.address), label: `${s.address}, ${s.city}` };
+  byId('tr-store-chosen-text').textContent = trStoreSel.label;
+  byId('tr-store-chosen').style.display = 'flex';
+  byId('tr-store-picker').style.display = 'none';
+}
+function trSelectCustomStore(text) {
+  trStoreSel = { id: null, key: null, label: text.slice(0, 150) };
+  byId('tr-store-chosen-text').textContent = trStoreSel.label;
+  byId('tr-store-chosen').style.display = 'flex';
+  byId('tr-store-picker').style.display = 'none';
+}
+function trClearStore() {
+  trStoreSel = null;
+  byId('tr-store-chosen').style.display = 'none';
+  byId('tr-store-picker').style.display = 'block';
+}
+
+// ── Photo ──────────────────────────────────────────────────────────
+function trLoadHeic2any() {
+  if (window.heic2any) return Promise.resolve(window.heic2any);
+  return new Promise((resolve, reject) => {
+    const sc = document.createElement('script');
+    sc.src = 'https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js';
+    sc.onload = () => resolve(window.heic2any);
+    sc.onerror = () => reject(new Error('Не вдалося завантажити конвертер HEIC'));
+    document.head.appendChild(sc);
+  });
+}
+
+window.trPhotoChosen = async function(input) {
+  let file = input.files[0];
+  if (!file) return;
+  const isHeic = /heic|heif/i.test(file.type) || /\.(heic|heif)$/i.test(file.name);
+  if (isHeic) {
+    showSnackbar('Конвертую фото…');
+    try {
+      const conv = await trLoadHeic2any();
+      let out = await conv({ blob: file, toType: 'image/jpeg', quality: 0.85 });
+      if (Array.isArray(out)) out = out[0];
+      file = new File([out], file.name.replace(/\.(heic|heif)$/i, '') + '.jpg', { type: 'image/jpeg' });
+    } catch (e) {
+      console.error('[bazasecond] heic convert error', e);
+      showSnackbar('Не вдалося обробити HEIC. Виберіть JPG або PNG');
+      input.value = '';
+      return;
+    }
+  }
+  trPhotoFile = file;
+  const reader = new FileReader();
+  reader.onload = e => {
+    const preview = byId('photo-preview');
+    preview.src = e.target.result;
+    preview.style.display = 'block';
+    byId('photo-pick-area').style.display = 'none';
+  };
+  reader.readAsDataURL(file);
+  trUpdateSubmitBtn();
+};
+
+window.trDescInput = function() {
+  byId('tr-char').textContent = byId('tr-desc').value.length;
+  trUpdateSubmitBtn();
+};
+
+function trUpdateSubmitBtn() {
+  const desc = byId('tr-desc').value.trim();
+  byId('tr-modal-submit').disabled = !(!!trPhotoFile && desc.length >= 3);
+}
+
+async function trCompressPhoto(file, maxDim, quality) {
+  console.log('[bazasecond] photo file', file.name, file.type, file.size);
+  let src, w, h, cleanup = () => {};
+  try {
+    const bmp = await createImageBitmap(file, { imageOrientation: 'from-image' });
+    src = bmp; w = bmp.width; h = bmp.height; cleanup = () => bmp.close && bmp.close();
+  } catch (e1) {
+    src = await new Promise((resolve, reject) => {
+      const img = new Image();
+      const url = URL.createObjectURL(file);
+      img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
+      img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('Формат фото не підтримується браузером (' + (file.type || 'невідомий') + '). Виберіть JPG або PNG')); };
+      img.src = url;
+    });
+    w = src.width; h = src.height;
+  }
+  if (w > maxDim || h > maxDim) {
+    if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; }
+    else { w = Math.round(w * maxDim / h); h = maxDim; }
+  }
+  const canvas = document.createElement('canvas');
+  canvas.width = w; canvas.height = h;
+  canvas.getContext('2d').drawImage(src, 0, 0, w, h);
+  cleanup();
+  return new Promise((resolve, reject) => {
+    canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error('Не вдалося стиснути фото')), 'image/jpeg', quality);
+  });
+}
+
+// ── Rate limit (10 / hour) ─────────────────────────────────────────
+async function trCheckRate() {
+  const ref = doc(db, 'rate', trCurrentUser.uid);
+  const snap = await getDoc(ref);
+  if (!snap.exists()) return { ref, exists: false, blocked: false };
+  const d = snap.data();
+  const start = d.windowStart && d.windowStart.toMillis ? d.windowStart.toMillis() : 0;
+  if (start + TR_RATE_WINDOW <= Date.now()) return { ref, exists: true, expired: true, blocked: false };
+  return { ref, exists: true, start: d.windowStart, count: d.count || 0, blocked: (d.count || 0) >= TR_RATE_LIMIT, resetAt: start + TR_RATE_WINDOW };
+}
+
+// ── Submit ─────────────────────────────────────────────────────────
+window.trSubmitFind = async function() {
+  if (trPosting || !trCurrentUser) return;
+  const desc = byId('tr-desc').value.trim();
+  if (!trPhotoFile) { showSnackbar('Додайте фото'); return; }
+  if (desc.length < 3) { showSnackbar('Опис надто короткий'); return; }
+
+  let price = null;
+  const priceRaw = byId('tr-price').value.trim().replace(',', '.');
+  if (priceRaw !== '') {
+    price = Number(priceRaw);
+    if (!isFinite(price) || price < 0 || price > 10000000) { showSnackbar('Некоректна ціна'); return; }
+  }
+
+  trPosting = true;
+  const btn = byId('tr-modal-submit');
+  btn.disabled = true;
+  btn.textContent = 'Завантаження…';
+  try {
+    const rate = await trCheckRate();
+    if (rate.blocked) {
+      const t = new Date(rate.resetAt).toLocaleTimeString('uk-UA', { hour: '2-digit', minute: '2-digit' });
+      showSnackbar(`Ліміт: ${TR_RATE_LIMIT} знахідок на годину. Спробуйте після ${t}`);
+      return;
+    }
+
+    // Compress to <= ~120 KB and keep as data URL inside the Firestore document
+    let q = 0.72, dim = 900, compressed;
+    for (let i = 0; i < 5; i++) {
+      compressed = await trCompressPhoto(trPhotoFile, dim, q);
+      if (compressed.size <= 120 * 1024) break;
+      q -= 0.08; dim -= 120;
+    }
+    const photoURL = await new Promise((resolve, reject) => {
+      const r = new FileReader();
+      r.onload = () => resolve(r.result);
+      r.onerror = () => reject(new Error('Не вдалося прочитати фото'));
+      r.readAsDataURL(compressed);
+    });
+    if (photoURL.length > 900 * 1024) throw new Error('Фото завелике, виберіть інше');
+
+    const profile = await trGetProfile(trCurrentUser.uid);
+    const data = {
+      uid: trCurrentUser.uid,
+      desc,
+      photoURL,
+      likes: [],
+      commentCount: 0,
+      showIg: !!(profile.ig && byId('tr-show-ig').checked),
+      createdAt: Date.now()
+    };
+    if (trStoreSel) {
+      if (trStoreSel.key) data.storeKey = trStoreSel.key;
+      data.storeLabel = trStoreSel.label;
+      if (trStoreSel.id != null) data.storeId = trStoreSel.id;
+    }
+    if (price !== null) { data.price = price; data.currency = byId('tr-currency').value; }
+
+    const findRef = doc(collection(db, 'finds'));
+    const batch = writeBatch(db);
+    batch.set(findRef, data);
+    if (!rate.exists || rate.expired) {
+      batch.set(rate.ref, { windowStart: serverTimestamp(), count: 1, lastFindId: findRef.id });
+    } else {
+      batch.set(rate.ref, { windowStart: rate.start, count: rate.count + 1, lastFindId: findRef.id });
+    }
+    await batch.commit();
+
+    trClosePostModal();
+    showSnackbar('Знахідку опубліковано! 🎁');
+    trLoadFinds();
+  } catch (e) {
+    console.error('[bazasecond] publish error', e);
+    if (/Формат фото/.test(e.message || '')) {
+      trPhotoFile = null;
+      byId('photo-preview').style.display = 'none';
+      byId('photo-pick-area').style.display = 'flex';
+      byId('tr-photo-input').value = '';
+      trUpdateSubmitBtn();
+    }
+    let msg = e.message || 'спробуйте ще раз';
+    if (e.code === 'permission-denied') msg = 'немає доступу. Можливо, вичерпано ліміт публікацій або не оновлено правила Firestore';
+    showSnackbar('Помилка: ' + msg);
+  } finally {
+    trPosting = false;
+    btn.textContent = 'Опублікувати';
+    trUpdateSubmitBtn();
+  }
+};
+
+// ── Share / link ───────────────────────────────────────────────────
+function trDataUrlToFile(dataUrl, name) {
+  try {
+    if (!dataUrl || !dataUrl.startsWith('data:')) return null;
+    const [head, b64] = dataUrl.split(',');
+    const mime = head.match(/:(.*?);/)[1];
+    const bin = atob(b64);
+    const arr = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+    return new File([arr], name, { type: mime });
+  } catch { return null; }
+}
+
+window.trShareFind = async function(findId) {
+  const find = trFindById(findId);
+  if (!find) return;
+  const url = SITE_URL + '/#find=' + findId;
+  const short = find.desc.length > 200 ? find.desc.slice(0, 197) + '…' : find.desc;
+  const text = short + '\n\n' + url;
+  const file = trDataUrlToFile(find.photoURL, 'find.jpg');   // synchronous: keeps user activation
+  if (navigator.share) {
+    try {
+      if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({ files: [file], text });
+      } else {
+        await navigator.share({ text: short, url });
+      }
+      return;
+    } catch (e) {
+      if (e.name === 'AbortError') return;
+      console.error('[bazasecond] share error', e);
+    }
+  }
+  trShowShareMenu(short, url, text);
+};
+
+function trShowShareMenu(short, url, text) {
+  let sh = byId('tr-share-sheet');
+  if (!sh) {
+    sh = document.createElement('div');
+    sh.id = 'tr-share-sheet';
+    sh.innerHTML = '<div id="tr-share-bg"></div><div id="tr-share-box"></div>';
+    document.body.appendChild(sh);
+    byId('tr-share-bg').addEventListener('click', () => sh.classList.remove('open'));
+  }
+  const u = encodeURIComponent(url), t = encodeURIComponent(short), full = encodeURIComponent(text);
+  const items = [
+    ['Telegram', 'https://t.me/share/url?url=' + u + '&text=' + t],
+    ['WhatsApp', 'https://wa.me/?text=' + full],
+    ['Viber', 'viber://forward?text=' + full],
+    ['Facebook', 'https://www.facebook.com/sharer/sharer.php?u=' + u],
+    ['X (Twitter)', 'https://twitter.com/intent/tweet?text=' + t + '&url=' + u],
+    ['Threads', 'https://www.threads.net/intent/post?text=' + full]
+  ];
+  const box = byId('tr-share-box');
+  box.innerHTML = '<div id="tr-share-title">Поширити знахідку</div>' +
+    items.map((it, i) => `<button data-i="${i}">${it[0]}</button>`).join('') +
+    '<button data-copy="1">Копіювати посилання</button>';
+  box.onclick = async ev => {
+    const b = ev.target.closest('button');
+    if (!b) return;
+    if (b.dataset.copy) {
+      try { await navigator.clipboard.writeText(url); showSnackbar('Посилання скопійовано'); }
+      catch { showSnackbar('Не вдалось скопіювати'); }
+    } else {
+      window.open(items[Number(b.dataset.i)][1], '_blank', 'noopener');
+    }
+    sh.classList.remove('open');
+  };
+  sh.classList.add('open');
+}
+
+window.trHandleFindLink = async function() {
+  if (trLinkHandled) return;
+  const m = location.hash.match(/^#find=([A-Za-z0-9]+)/);
+  if (!m) return;
+  trLinkHandled = true;
+  switchTab('treasures');
+  try {
+    const id = m[1];
+    if (trFeedPromise) await trFeedPromise;
+    let tries = 0;
+    while (!trFinds.some(f => f.id === id) && trHasMore && tries < 5) { await window.trLoadMore(); tries++; }
+    if (trFinds.some(f => f.id === id)) { trHighlightFind(id); return; }
+    // Пост старший за завантажені сторінки: показуємо окремо зверху
+    const snap = await getDoc(doc(db, 'finds', id));
+    if (!snap.exists()) { showSnackbar('Знахідку не знайдено або її видалено'); return; }
+    trLinked = trNormalizeFind(snap.id, snap.data());
+    await trPrefetchProfiles([trLinked]);
+    trRenderLinked();
+    if (trInitialized) trRenderFeed();
+  } catch (e) {
+    console.error('[bazasecond] linked find error', e);
+    showSnackbar('Не вдалося відкрити знахідку за посиланням');
+  }
+};
+
+function trHighlightFind(id) {
+  setTimeout(() => {
+    const card = document.querySelector(`#treasures-feed .find-card[data-find-id="${id}"]`);
+    if (!card) return;
+    card.scrollIntoView({ block: 'start' });
+    card.classList.add('find-highlight');
+    setTimeout(() => card.classList.remove('find-highlight'), 3500);
+  }, 120);
+}
+
+function trRenderLinked() {
+  const box = byId('tr-linked');
+  box.innerHTML = '';
+  if (!trLinked) { box.style.display = 'none'; return; }
+  box.style.display = 'block';
+  const head = document.createElement('div');
+  head.className = 'tr-linked-head';
+  head.innerHTML = '<span>Знахідка за посиланням</span><button data-action="linked-close">Усі знахідки ✕</button>';
+  box.appendChild(head);
+  box.appendChild(trBuildCard(trLinked));
+}
+function trCloseLinked() {
+  trLinked = null;
+  trRenderLinked();
+  if (trInitialized) trRenderFeed();
+  if (location.hash.startsWith('#find=')) history.replaceState(null, '', location.pathname + location.search);
+}
+
+// ── Open store on the map and come back ────────────────────────────
+function trResolveStore(find) {
+  const all = Object.values(allData || {}).flat();
+  if (find.storeId != null) {
+    const s = all.find(x => x.id != null && Number(x.id) === Number(find.storeId));
+    if (s) return s;
+  }
+  const key = find.storeKey || (find.storeLabel && find.storeLabel.includes('|') ? find.storeLabel : null);
+  if (key) return all.find(x => favKey(x.city, x.address) === key) || null;
+  return null;
+}
+
+window.trOpenStoreFromFind = function(findId) {
+  const find = trFindById(findId);
+  const store = find && trResolveStore(find);
+  if (!store) { showSnackbar('Цього магазину вже немає в базі'); return; }
+  const scr = byId('treasures-screen');
+  window._trScrollTop = scr ? scr.scrollTop : 0;
+  goToStoreOnMap(store);
+  byId('tr-back-fab').classList.add('visible');
+};
+
+window.trBackToTreasures = function() {
+  byId('tr-back-fab').classList.remove('visible');
+  switchTab('treasures');
+  setTimeout(() => { const scr = byId('treasures-screen'); if (scr) scr.scrollTop = window._trScrollTop || 0; }, 60);
+};
+
+// ── Likes / delete ─────────────────────────────────────────────────
+window.trToggleLike = async function(findId, btn) {
+  if (!trCurrentUser) { showSnackbar('Увійдіть, щоб ставити лайки'); return; }
+  const uid = trCurrentUser.uid;
+  const find = trFindById(findId);
+  if (!find) return;
+  const liked = find.likes.includes(uid);
+  btn.disabled = true;
+  try {
+    await updateDoc(doc(db, 'finds', findId), { likes: liked ? arrayRemove(uid) : arrayUnion(uid) });
+    if (liked) find.likes = find.likes.filter(u => u !== uid); else find.likes.push(uid);
+    trRenderFindCard(find);
+  } catch (e) {
+    console.error('[bazasecond] like error', e);
+    showSnackbar('Помилка: ' + (e.code || 'спробуйте ще раз'));
+    btn.disabled = false;
+  }
+};
+
+async function trPurgeFind(findId) {
+  const cref = collection(db, 'finds', findId, 'comments');
+  for (;;) {
+    const snap = await getDocs(query(cref, limit(200)));
+    if (snap.empty) break;
+    const b = writeBatch(db);
+    snap.docs.forEach(d => b.delete(d.ref));
+    await b.commit();
+    if (snap.size < 200) break;
+  }
+  await deleteDoc(doc(db, 'finds', findId));
+}
+
+window.trDeleteFind = async function(findId) {
+  if (!trCurrentUser) return;
+  if (!confirm('Видалити знахідку разом з коментарями?')) return;
+  try {
+    await trPurgeFind(findId);
+    trFinds = trFinds.filter(f => f.id !== findId);
+    if (trLinked && trLinked.id === findId) trCloseLinked();
+    delete trComments[findId];
+    trRenderFeed();
+    showSnackbar('Знахідку видалено');
+  } catch (e) {
+    console.error('[bazasecond] delete error', e);
+    showSnackbar('Помилка видалення: ' + (e.code || 'спробуйте ще раз'));
+  }
+};
+
+// ── Feed ───────────────────────────────────────────────────────────
+async function trLoadFinds() {
+  const loading = byId('tr-loading'), empty = byId('tr-empty'), feed = byId('treasures-feed');
+  loading.style.display = 'block';
+  empty.style.display = 'none';
+  feed.innerHTML = '';
+  try {
+    const snap = await getDocs(query(collection(db, 'finds'), orderBy('createdAt', 'desc'), limit(TR_PAGE)));
+    trFinds = snap.docs.map(d => trNormalizeFind(d.id, d.data()));
+    trLastDoc = snap.docs.length ? snap.docs[snap.docs.length - 1] : null;
+    trHasMore = snap.docs.length === TR_PAGE;
+    await trPrefetchProfiles(trFinds);
+    loading.style.display = 'none';
+    trRenderFeed();
+  } catch (e) {
+    console.error('[bazasecond] load error', e);
+    loading.style.display = 'none';
+    feed.innerHTML = '<p style="text-align:center;padding:40px 20px;color:var(--outline)">Не вдалось завантажити</p>';
+  }
+}
+
+window.trLoadMore = async function() {
+  if (trLoadingMore || !trLastDoc) return;
+  trLoadingMore = true;
+  const btn = byId('tr-more');
+  if (btn) { btn.disabled = true; btn.textContent = 'Завантаження…'; }
+  try {
+    const snap = await getDocs(query(collection(db, 'finds'), orderBy('createdAt', 'desc'), startAfter(trLastDoc), limit(TR_PAGE)));
+    const more = snap.docs.map(d => trNormalizeFind(d.id, d.data()));
+    await trPrefetchProfiles(more);
+    trFinds = trFinds.concat(more);
+    if (snap.docs.length) trLastDoc = snap.docs[snap.docs.length - 1];
+    trHasMore = snap.docs.length === TR_PAGE;
+    trRenderFeed();
+  } catch (e) {
+    console.error('[bazasecond] load more error', e);
+    showSnackbar('Не вдалося завантажити ще');
+    if (btn) { btn.disabled = false; btn.textContent = 'Показати ще'; }
+  } finally {
+    trLoadingMore = false;
+  }
+};
+
+function trRenderFeed() {
+  const feed = byId('treasures-feed'), empty = byId('tr-empty');
+  feed.innerHTML = '';
+  if (trFinds.length === 0) { empty.style.display = 'block'; return; }
+  empty.style.display = 'none';
+  trFinds.forEach(f => { if (!(trLinked && trLinked.id === f.id)) feed.appendChild(trBuildCard(f)); });
+  if (trHasMore) {
+    const more = document.createElement('button');
+    more.id = 'tr-more';
+    more.textContent = 'Показати ще';
+    more.dataset.action = 'load-more';
+    feed.appendChild(more);
+  }
+  trRenderLinked();
+}
+
+function trRenderFindCard(find) {
+  document.querySelectorAll(`.find-card[data-find-id="${find.id}"]`).forEach(old => {
+    old.replaceWith(trBuildCard(find));
+  });
+}
+
+function trFormatPrice(find) {
+  if (typeof find.price !== 'number') return '';
+  const sym = TR_CURRENCIES[find.currency] || '₴';
+  const n = find.price.toLocaleString('uk-UA', { maximumFractionDigits: 2 });
+  return `${n} ${sym}`;
+}
+
+function trBuildCard(find) {
+  const uid = trCurrentUser ? trCurrentUser.uid : null;
+  const liked = !!(uid && find.likes.includes(uid));
+  const canDelete = !!(uid && (find.uid === uid || uid === ADMIN_UID));
+  const a = trAuthorView(find.uid, find);
+  const store = trResolveStore(find);
+  const card = document.createElement('div');
+  card.className = 'find-card';
+  card.dataset.findId = find.id;
+
+  let storeHtml = '';
+  const storeSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 7l1-4h18l1 4"/><path d="M2 7c0 1.1.9 2 2 2s2-.9 2-2 .9 2 2 2 2-.9 2-2 .9 2 2 2 2-.9 2-2 .9 2 2 2 2-.9 2-2"/><rect x="4" y="9" width="16" height="12" rx="1"/></svg>';
+  if (store) {
+    storeHtml = `<div class="find-store-link clickable" data-action="store">${storeSvg}<span>${esc(store.address + ', ' + store.city)}</span></div>`;
+  } else if (find.storeLabel) {
+    let label = find.storeLabel;
+    if (label.includes('|')) { const p = label.split('|'); label = p[1] + ', ' + p[0]; }
+    storeHtml = `<div class="find-store-link">${storeSvg}<span>${esc(label)}</span></div>`;
+  }
+
+  const priceTxt = trFormatPrice(find);
+  const priceHtml = priceTxt ? `<div class="find-price">${esc(priceTxt)}</div>` : '';
+
+  const igHtml = (find.showIg && a.ig)
+    ? `<div class="find-ig-row">Instagram: <a class="find-ig" href="https://www.instagram.com/${esc(a.ig.replace('@', ''))}/" target="_blank" rel="noopener">${esc(a.ig)}</a></div>` : '';
+
+  const avatarEl = a.photo
+    ? `<img class="find-author-avatar" src="${esc(a.photo)}" alt="" onerror="this.style.display='none'">`
+    : `<div class="find-author-avatar find-author-letter">${esc((a.name || '?')[0].toUpperCase())}</div>`;
+
+  const likeIcon = liked
+    ? '<svg viewBox="0 0 24 24" fill="#E53935" stroke="none"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>'
+    : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>';
+
+  const commentIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>';
+  const shareIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>';
+  const trashIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4h6v2"/></svg>';
+
+  card.innerHTML = `
+    <div class="find-card-header">
+      <div class="find-author-click" data-action="author" data-uid="${esc(find.uid)}">
+        ${avatarEl}
+        <div class="find-author-info">
+          <div class="find-author-name${a.deleted ? ' deleted' : ''}">${esc(a.name)}</div>
+          <div class="find-time">${esc(trTimeAgo(find.createdAt))}</div>
+        </div>
+      </div>
+    </div>
+    <img class="find-photo" data-action="photo" src="${esc(find.photoURL)}" alt="Знахідка" loading="lazy">
+    <div class="find-desc">${esc(find.desc)}</div>
+    ${igHtml}
+    ${priceHtml}
+    ${storeHtml}
+    <div class="find-actions">
+      <button class="like-btn ${liked ? 'liked' : ''}" data-action="like">${likeIcon}${find.likes.length || ''}</button>
+      <button class="share-btn" data-action="comments">${commentIcon}${find.commentCount || ''}</button>
+      <button class="share-btn" data-action="share">${shareIcon}Поширити</button>
+      ${canDelete ? `<button class="find-delete-btn" data-action="delete" title="Видалити">${trashIcon}</button>` : ''}
+    </div>
+    <div class="find-comments"></div>`;
+  card.querySelector('.find-comments').innerHTML = trCommentsHtml(find);
+  const st = trComments[find.id];
+  card.querySelector('.find-comments').style.display = st && st.open ? 'block' : 'none';
+  return card;
+}
+
+function trOpenLightbox(src) {
+  let lb = byId('tr-lightbox');
+  if (!lb) {
+    lb = document.createElement('div');
+    lb.id = 'tr-lightbox';
+    lb.innerHTML = '<img alt=""><div id="tr-lightbox-x">✕</div>';
+    lb.addEventListener('click', () => lb.classList.remove('open'));
+    document.body.appendChild(lb);
+  }
+  lb.querySelector('img').src = src;
+  lb.classList.add('open');
+}
+
+// ── Comments ───────────────────────────────────────────────────────
+function trCommentItemHtml(c, find, uid, isReply, rootId) {
+  const v = trAuthorView(c.uid, null);
+  const canDel = !!(uid && (uid === c.uid || uid === ADMIN_UID || uid === find.uid));
+  const replyBtn = uid ? `<button class="comment-reply" data-action="comment-reply" data-cid="${esc(rootId)}" data-nick="${isReply ? esc(v.deleted ? '' : v.name) : ''}">Відповісти</button>` : '';
+  return { v, canDel, replyBtn, head: `<div class="comment-head">
+        <span class="comment-nick${v.deleted ? ' deleted' : ''}" data-action="author" data-uid="${esc(c.uid)}">${esc(v.name)}</span>
+        <span class="comment-time">${esc(trTimeAgo(c.createdAt))}</span>
+        ${canDel ? `<button class="comment-del" data-action="comment-delete" data-cid="${esc(c.id)}" title="Видалити">✕</button>` : ''}
+      </div>` };
+}
+
+function trCommentsHtml(find) {
+  const st = trComments[find.id];
+  if (!st || !st.open) return '';
+  const uid = trCurrentUser ? trCurrentUser.uid : null;
+  const ids = new Set(st.items.map(c => c.id));
+  const roots = st.items.filter(c => !c.parentId || !ids.has(c.parentId));
+  const kids = {};
+  st.items.forEach(c => { if (c.parentId && ids.has(c.parentId)) (kids[c.parentId] = kids[c.parentId] || []).push(c); });
+  let html = '';
+  if (roots.length === 0 && !st.loading) html += '<div class="comments-empty">Поки без коментарів</div>';
+  roots.slice(0, st.shown).forEach(c => {
+    const r = trCommentItemHtml(c, find, uid, false, c.id);
+    const ch = kids[c.id] || [];
+    const open = !!st.expanded[c.id];
+    html += `<div class="comment">${r.head}<div class="comment-text">${esc(c.text)}</div>
+      <div class="comment-acts">${r.replyBtn}${ch.length ? `<button class="comment-thread" data-action="comment-thread" data-cid="${esc(c.id)}">${open ? '▾ Сховати відповіді' : '▸ Відповіді (' + ch.length + ')'}</button>` : ''}</div></div>`;
+    if (open) {
+      ch.forEach(k => {
+        const rk = trCommentItemHtml(k, find, uid, true, c.id);
+        html += `<div class="comment reply">${rk.head}<div class="comment-text">${esc(k.text)}</div><div class="comment-acts">${rk.replyBtn}</div></div>`;
+      });
+    }
+    if (uid && st.replyTo === c.id) {
+      html += `<div class="reply-form"><input class="comment-input reply-input" data-parent="${esc(c.id)}" type="text" maxlength="300" placeholder="Ваша відповідь…" value="${esc(st.replyDraft || '')}"><button class="comment-send" data-action="reply-send" data-cid="${esc(c.id)}">Надіслати</button></div>`;
+    }
+  });
+  if (st.loading) html += '<div class="comments-empty">Завантаження…</div>';
+  if (roots.length > st.shown && !st.loading) html += '<button class="comment-more" data-action="comment-more">Показати ще коментарі</button>';
+  html += uid
+    ? `<div class="comment-form"><input class="comment-input main-input" type="text" maxlength="300" placeholder="Напишіть коментар…"><button class="comment-send" data-action="comment-send">Надіслати</button></div>`
+    : `<button class="comment-login" data-action="comment-login">Увійдіть, щоб коментувати</button>`;
+  return html;
+}
+
+function trRenderComments(findId) {
+  const find = trFindById(findId);
+  if (!find) return;
+  const st = trComments[findId];
+  document.querySelectorAll(`.find-card[data-find-id="${findId}"] .find-comments`).forEach(sec => {
+    const inp = sec.querySelector('.main-input');
+    const val = inp ? inp.value : '';
+    const focused = inp && document.activeElement === inp;
+    const rinp = sec.querySelector('.reply-input');
+    if (rinp && st) st.replyDraft = rinp.value;
+    sec.innerHTML = trCommentsHtml(find);
+    sec.style.display = st && st.open ? 'block' : 'none';
+    const ni = sec.querySelector('.main-input');
+    if (ni) { ni.value = val; if (focused) ni.focus(); }
+  });
+}
+
+window.trToggleComments = async function(findId) {
+  const st = trComments[findId] || (trComments[findId] = { open: false, loaded: false, items: [], loading: false, shown: TR_COMMENTS_PAGE, expanded: {}, replyTo: null, replyDraft: '' });
+  st.open = !st.open;
+  trRenderComments(findId);
+  if (st.open && !st.loaded) { st.loaded = true; await trLoadComments(findId); }
+};
+
+function trToggleThread(findId, cid) {
+  const st = trComments[findId];
+  if (!st) return;
+  st.expanded[cid] = !st.expanded[cid];
+  if (!st.expanded[cid] && st.replyTo === cid) st.replyTo = null;
+  trRenderComments(findId);
+}
+
+function trStartReply(findId, rootId, nick) {
+  const st = trComments[findId];
+  if (!st) return;
+  st.expanded[rootId] = true;
+  st.replyTo = rootId;
+  st.replyDraft = nick ? '@' + nick + ' ' : '';
+  trRenderComments(findId);
+  const inp = document.querySelector(`.find-card[data-find-id="${findId}"] .reply-input`);
+  if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
+}
+
+async function trLoadComments(findId) {
+  const st = trComments[findId];
+  if (!st || st.loading) return;
+  st.loading = true;
+  trRenderComments(findId);
+  try {
+    const cref = collection(db, 'finds', findId, 'comments');
+    const snap = await getDocs(query(cref, orderBy('createdAt', 'asc'), limit(300)));
+    const items = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    await trPrefetchProfiles(items);
+    st.items = items;
+  } catch (e) {
+    console.error('[bazasecond] comments load error', e);
+    showSnackbar('Не вдалося завантажити коментарі');
+    st.loaded = false;
+  } finally {
+    st.loading = false;
+    trRenderComments(findId);
+  }
+}
+
+async function trSendComment(findId, parentId) {
+  if (!trCurrentUser) return;
+  const sec = document.querySelector(`.find-card[data-find-id="${findId}"] .find-comments`);
+  const inp = sec && (parentId ? sec.querySelector('.reply-input') : sec.querySelector('.main-input'));
+  if (!inp) return;
+  const text = inp.value.trim();
+  if (!text) return;
+  if (Date.now() - trLastCommentAt < 3000) { showSnackbar('Зачекайте кілька секунд'); return; }
+  const p = await trGetProfile(trCurrentUser.uid);
+  if (!p.nick) { window.trOpenProfile('first'); return; }
+  const find = trFindById(findId);
+  const st = trComments[findId];
+  trLastCommentAt = Date.now();
+  inp.disabled = true;
+  try {
+    const cref = doc(collection(db, 'finds', findId, 'comments'));
+    const c = { uid: trCurrentUser.uid, text: text.slice(0, 300), createdAt: Date.now() };
+    if (parentId) c.parentId = parentId;
+    const b = writeBatch(db);
+    b.set(cref, c);
+    b.update(doc(db, 'finds', findId), { commentCount: increment(1) });
+    await b.commit();
+    st.items.push({ id: cref.id, ...c });
+    if (parentId) { st.expanded[parentId] = true; st.replyTo = null; st.replyDraft = ''; }
+    else st.shown += 1;
+    find.commentCount = (find.commentCount || 0) + 1;
+    inp.value = '';
+    trRenderFindCard(find);
+  } catch (e) {
+    console.error('[bazasecond] comment error', e);
+    showSnackbar('Не вдалося надіслати: ' + (e.code || e.message));
+    inp.disabled = false;
+  }
+}
+
+async function trDeleteComment(findId, cid) {
+  const find = trFindById(findId), st = trComments[findId];
+  const replies = st.items.filter(c => c.parentId === cid);
+  if (!confirm(replies.length ? 'Видалити коментар разом з відповідями (' + replies.length + ')?' : 'Видалити коментар?')) return;
+  try {
+    const b = writeBatch(db);
+    b.delete(doc(db, 'finds', findId, 'comments', cid));
+    replies.forEach(r => b.delete(doc(db, 'finds', findId, 'comments', r.id)));
+    const n = 1 + replies.length;
+    b.update(doc(db, 'finds', findId), { commentCount: increment(-n) });
+    await b.commit();
+    const gone = new Set([cid, ...replies.map(r => r.id)]);
+    st.items = st.items.filter(c => !gone.has(c.id));
+    find.commentCount = Math.max(0, (find.commentCount || n) - n);
+    trRenderFindCard(find);
+  } catch (e) {
+    console.error('[bazasecond] comment delete error', e);
+    showSnackbar('Помилка видалення: ' + (e.code || e.message));
+  }
+}
+
+// ── Wiring ─────────────────────────────────────────────────────────
+function trInitUi() {
+  // Delegated clicks inside the Treasures screen
+  byId('treasures-screen').addEventListener('click', ev => {
+    if (ev.target.closest('a.find-ig')) return;
+    const el = ev.target.closest('[data-action]');
+    if (!el) return;
+    const card = el.closest('.find-card');
+    const findId = card ? card.dataset.findId : null;
+    switch (el.dataset.action) {
+      case 'photo': trOpenLightbox(el.src); break;
+      case 'like': trToggleLike(findId, el); break;
+      case 'share': trShareFind(findId); break;
+      case 'delete': trDeleteFind(findId); break;
+      case 'author': trShowUserSheet(el.dataset.uid); break;
+      case 'store': trOpenStoreFromFind(findId); break;
+      case 'comments': trToggleComments(findId); break;
+      case 'comment-more': { const st = trComments[findId]; if (st) { st.shown += TR_COMMENTS_PAGE; trRenderComments(findId); } break; }
+      case 'comment-send': trSendComment(findId, null); break;
+      case 'reply-send': trSendComment(findId, el.dataset.cid); break;
+      case 'comment-reply': trStartReply(findId, el.dataset.cid, el.dataset.nick || ''); break;
+      case 'comment-thread': trToggleThread(findId, el.dataset.cid); break;
+      case 'comment-delete': trDeleteComment(findId, el.dataset.cid); break;
+      case 'comment-login': trSignIn(); break;
+      case 'load-more': trLoadMore(); break;
+      case 'linked-close': trCloseLinked(); break;
+    }
+  });
+  byId('treasures-screen').addEventListener('keydown', ev => {
+    if (ev.key !== 'Enter' || !ev.target.classList) return;
+    const card = ev.target.closest('.find-card');
+    if (!card) return;
+    if (ev.target.classList.contains('comment-input')) trSendComment(card.dataset.findId, null);
+    else if (ev.target.classList.contains('reply-input')) trSendComment(card.dataset.findId, ev.target.dataset.parent);
+  });
+
+  // Auth bar → profile menu
+  byId('tr-user-avatar').addEventListener('click', trOpenMenu);
+  byId('tr-user-name').addEventListener('click', trOpenMenu);
+  byId('tr-menu-bg').addEventListener('click', trCloseMenu);
+  byId('tr-menu-close').addEventListener('click', trCloseMenu);
+  byId('tr-menu-edit').addEventListener('click', () => { trCloseMenu(); window.trOpenProfile('edit'); });
+  byId('tr-menu-delete').addEventListener('click', () => {
+    trCloseMenu();
+    byId('tr-delete-posts').checked = false;
+    byId('tr-delete-modal').classList.add('open');
+  });
+  byId('tr-delete-cancel').addEventListener('click', () => byId('tr-delete-modal').classList.remove('open'));
+  byId('tr-delete-confirm').addEventListener('click', () => trDeleteProfile(byId('tr-delete-posts').checked));
+
+  // Profile modal
+  byId('tr-profile-nick').addEventListener('input', () => {
+    byId('tr-profile-submit').disabled = !byId('tr-profile-nick').value.trim();
+  });
+  byId('tr-profile-submit').addEventListener('click', () => window.trSaveProfile());
+  byId('tr-profile-cancel').addEventListener('click', () => byId('tr-profile-modal').classList.remove('open'));
+
+  // Post modal
+  const photoInput = byId('tr-photo-input');
+  photoInput.addEventListener('change', () => window.trPhotoChosen(photoInput));
+  byId('photo-pick-area').addEventListener('click', () => photoInput.click());
+  byId('photo-preview').addEventListener('click', () => photoInput.click());
+  byId('tr-desc').addEventListener('input', () => window.trDescInput());
+  byId('tr-modal-submit').addEventListener('click', () => window.trSubmitFind());
+  byId('tr-modal-back').addEventListener('click', () => window.trClosePostModal());
+  byId('tr-add-fab').addEventListener('click', () => window.trOpenPostModal());
+  byId('tr-back-fab').addEventListener('click', () => window.trBackToTreasures());
+
+  // Store picker
+  byId('tr-store-search').addEventListener('input', trRenderStoreList);
+  byId('tr-store-results').addEventListener('click', ev => {
+    const row = ev.target.closest('.tr-store-row');
+    if (!row) return;
+    if (row.dataset.use) { const t = byId('tr-store-search').value.trim(); if (t) trSelectCustomStore(t); return; }
+    const s = byId('tr-store-results')._items[Number(row.dataset.idx)];
+    if (s) trSelectStore(s);
+  });
+  byId('tr-store-clear').addEventListener('click', trClearStore);
+
+  // Instagram controls in the post form
+  byId('tr-show-ig').addEventListener('change', e => { e.target._touched = true; });
+  byId('tr-ig-add-btn').addEventListener('click', () => window.trOpenProfile('edit'));
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', trInitUi);
+else trInitUi();
+
+// ── Auth state listener ────────────────────────────────────────────
+onAuthStateChanged(auth, async user => {
+  trCurrentUser = user;
+  if (user) console.log('[bazasecond] your uid:', user.uid);
+  trUpdateAuthBar();
+  if (user) {
+    const profile = await trGetProfile(user.uid, true);
+    if (profile.nick && !profile.photo && user.photoURL) {
+      try { await setDoc(doc(db, 'users', user.uid), { photo: user.photoURL }, { merge: true }); profile.photo = user.photoURL; } catch {}
+    }
+    trUpdateAuthBar();
+    if (profile.nick) trEnsureNickClaim(user.uid, profile.nick);
+    if (!profile.nick && !profile.error) {
+      if (typeof currentTab !== 'undefined' && currentTab === 'treasures') window.trOpenProfile('first');
+      else window._trNeedsProfile = true;
+    }
+  }
+  if (trInitialized) trRenderFeed();
+  trRenderLinked();
+});
+
+// If the page was opened with #find=ID and the app is already initialised
+if (window._appReady) window.trHandleFindLink();
+window.addEventListener('hashchange', () => { trLinkHandled = false; if (window._appReady) window.trHandleFindLink(); });
 </script>
 </body>
 </html>
