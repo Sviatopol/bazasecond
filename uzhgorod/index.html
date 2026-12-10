@@ -4037,7 +4037,7 @@ function trBuildCard(find) {
   }
 
   const priceTxt = trFormatPrice(find);
-  const priceHtml = priceTxt ? `<div class="find-price">${esc(priceTxt)}</div>` : '';
+  const priceHtml = priceTxt ? `<div class="find-price">Придбано за: ${esc(priceTxt)}</div>` : '';
 
   const igHtml = (find.showIg && a.ig)
     ? `<div class="find-ig-row">Instagram: <a class="find-ig" href="https://www.instagram.com/${esc(a.ig.replace('@', ''))}/" target="_blank" rel="noopener">${esc(a.ig)}</a></div>` : '';
