@@ -4420,15 +4420,16 @@ window.trShareFind = async function(findId) {
   const find = trFindById(findId);
   if (!find) return;
   const url = SITE_URL + '/#find=' + findId;
-  const short = find.desc.length > 200 ? find.desc.slice(0, 197) + '…' : find.desc;
-  const text = short + '\n\n' + url;
+  const priceTxt = trFormatPrice(find);
+  const short = find.desc + (priceTxt ? '\nПридбано за: ' + priceTxt : '') + '\nЗнайдено тут:';
+  const text = short + ' ' + url;
   const file = trDataUrlToFile(find.photoURL, 'find.jpg');   // synchronous: keeps user activation
   if (navigator.share) {
     try {
       if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
         await navigator.share({ files: [file], text });
       } else {
-        await navigator.share({ text: short, url });
+        await navigator.share({ text });
       }
       return;
     } catch (e) {
