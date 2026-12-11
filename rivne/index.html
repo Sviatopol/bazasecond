@@ -1131,7 +1131,11 @@
 #tr-delete-box p { margin:0; font-size:13px; color:var(--outline); line-height:1.45; }
 #tr-delete-confirm { background:#E53935; color:#fff; border:none; border-radius:20px; padding:10px; font:inherit; font-size:14px; font-weight:600; cursor:pointer; }
 #tr-delete-cancel, #tr-profile-cancel { background:none; border:1px solid var(--card-border); border-radius:20px; padding:9px; color:var(--outline); font:inherit; font-size:14px; cursor:pointer; }
-  </style>
+  /* iPhone сам зумить сторінку, якщо в полі шрифт менший за 16px */
+@supports (-webkit-touch-callout: none) {
+  input:not([type="checkbox"]):not([type="radio"]), textarea, select { font-size: 16px !important; }
+}
+</style>
   <script>
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('/sw.js').then(reg => {
