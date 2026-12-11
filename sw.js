@@ -1,4 +1,4 @@
-const CACHE_VERSION = '202612101224'; // підставляється generate_pages.py
+const CACHE_VERSION = '202612111038'; // підставляється generate_pages.py
 const CACHE_NAME = `sh-static-v${CACHE_VERSION}`;
 
 // Static assets to cache on install

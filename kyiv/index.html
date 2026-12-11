@@ -1052,7 +1052,7 @@
 .find-ig { color: var(--green); text-decoration: none; font-weight: 500; }
 .find-price { padding: 2px 12px 4px; font-size: 15px; font-weight: 700; color: var(--green); }
 .find-store-link.clickable { cursor: pointer; }
-.find-store-link.clickable span:nth-child(2) { text-decoration: underline; text-underline-offset: 2px; }
+.find-store-link.clickable .tr-store-info { text-decoration: underline; text-underline-offset: 2px; }
 .find-store-link .go { margin-left: auto; font-size: 11px; opacity: 0.8; }
 #tr-more { display:block; margin:16px auto; padding:10px 24px; border-radius:20px; border:1px solid var(--outline); background:transparent; color:inherit; font:inherit; cursor:pointer; }
 #tr-more:disabled { opacity:0.5; }
@@ -1085,6 +1085,16 @@
 .comment-form { display:flex; gap:8px; margin-top:8px; }
 .comment-input { flex:1; background:var(--bg); border:1px solid var(--card-border); border-radius:18px; color:var(--on-surface); font-family:'Roboto',sans-serif; font-size:13px; padding:8px 12px; min-width:0; }
 .comment-send { background:var(--green); color:#fff; border:none; border-radius:18px; padding:8px 14px; font:inherit; font-size:13px; font-weight:600; cursor:pointer; }
+.find-store-link { align-items: flex-start; line-height: 1.5; }
+.find-store-link svg { margin-top: 2px; }
+.find-store-link > span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+/* кнопка «Похвалитись +» і вітальна плашка */
+#tr-add-fab { width: auto; padding: 0 20px; font: 600 15px 'Roboto', sans-serif; white-space: nowrap; }
+#treasures-feed { padding-bottom: 96px; }
+#tr-welcome { display:none; position:fixed; inset:0; z-index:4200; background:rgba(0,0,0,0.7); align-items:center; justify-content:center; padding:20px; }
+#tr-welcome.open { display:flex; }
+#tr-welcome-box { background:var(--surface); border-radius:20px; padding:24px 20px; width:100%; max-width:340px; display:flex; flex-direction:column; gap:18px; text-align:center; font-size:15px; line-height:1.5; }
+#tr-welcome-ok { background:var(--green); color:#fff; border:none; border-radius:20px; padding:10px; font:600 14px 'Roboto', sans-serif; cursor:pointer; }
 /* post form */
 #tr-store-results { max-height:220px; overflow-y:auto; margin-top:6px; border:1px solid var(--card-border); border-radius:10px; }
 .tr-store-row { padding:9px 12px; border-bottom:1px solid var(--card-border); cursor:pointer; }
@@ -2602,6 +2612,17 @@
           </a>
         </div>
         <div style="height:8px;"></div>
+        <div class="info-section-header">СКАРБИ</div>
+        <div class="info-card">
+          <a class="info-link-tile" href="/skarby/" onclick="switchTab('treasures'); return false;">
+            <div class="info-link-body">
+              <div class="info-link-title">Знахідки з секонд-хендів</div>
+              <div class="info-link-sub">bazasecond.com.ua/skarby</div>
+            </div>
+            <svg class="info-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+          </a>
+        </div>
+        <div style="height:8px;"></div>
         <div class="info-section-header">ПРО ДАНІ</div>
         <div class="info-card">
           <p class="info-text">Усі дані зібрано з відкритих джерел, а оновлюються вони завдяки пропозиціям користувачів. Незважаючи на зусилля, які вкладаються в підтримку актуальності даних, інформація, в окремих випадках, може не відповідати дійсності або бути застарілою.</p>
@@ -2786,18 +2807,22 @@
     </button>
     <button class="nav-item" id="nav-treasures" onclick="switchTab('treasures')">
       <!-- chest outline (inactive) -->
-      <svg class="nav-icon-outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-        <rect x="2" y="9" width="20" height="13" rx="2"/>
-        <path d="M2 9V7a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v2"/>
-        <path d="M9 13h6"/>
-        <line x1="12" y1="2" x2="12" y2="5"/>
+      <svg class="nav-icon-outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4.5 11 6 5.2A1.5 1.5 0 0 1 7.4 4h9.2a1.5 1.5 0 0 1 1.4 1.2L19.5 11"/>
+        <circle cx="8.8" cy="9.4" r="1.6" fill="#f2c14e" stroke="none"/>
+        <path d="M13 6.2l2.4 2.4L13 11l-2.4-2.4z" fill="#f2c14e" stroke="none"/>
+        <path d="M3 11h18v7.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/>
+        <path d="M7 11v9M17 11v9"/>
+        <path d="M11 14h2v2.5h-2z"/>
       </svg>
       <!-- chest filled (active) -->
-      <svg class="nav-icon-filled" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-        <rect x="2" y="9" width="20" height="13" rx="2" fill="currentColor" stroke="none"/>
-        <path d="M2 9V7a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v2" fill="none" stroke="currentColor" stroke-width="1.8"/>
-        <path d="M9 13h6" stroke="white" stroke-width="2.2" stroke-linecap="round"/>
-        <line x1="12" y1="2" x2="12" y2="5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      <svg class="nav-icon-filled" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4.5 11 6 5.2A1.5 1.5 0 0 1 7.4 4h9.2a1.5 1.5 0 0 1 1.4 1.2L19.5 11"/>
+        <circle cx="8.8" cy="9.4" r="1.6" fill="#f2c14e" stroke="none"/>
+        <path d="M13 6.2l2.4 2.4L13 11l-2.4-2.4z" fill="#f2c14e" stroke="none"/>
+        <path d="M3 11h18v7.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z" fill="currentColor"/>
+        <path d="M7 12v7M17 12v7" stroke="#A84A42"/>
+        <path d="M11 14h2v2.5h-2z" stroke="#A84A42" fill="#A84A42"/>
       </svg>
       Скарби
     </button>
@@ -2880,9 +2905,7 @@
 </div>
 
 <!-- Treasures Add FAB -->
-<button id="tr-add-fab">
-  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-</button>
+<button id="tr-add-fab">Похвалитись +</button>
 
 <!-- Post Find Modal -->
 <div id="tr-post-modal">
@@ -2981,6 +3004,14 @@
     <div id="tr-user-sheet-nick"></div>
     <a id="tr-user-sheet-ig" href="#" target="_blank" rel="noopener" style="display:none"></a>
     <button id="tr-user-sheet-close" onclick="trCloseUserSheet()">Закрити</button>
+  </div>
+</div>
+
+<!-- Одноразова плашка «Скарбів» -->
+<div id="tr-welcome" role="dialog" aria-modal="true">
+  <div id="tr-welcome-box">
+    <p>Тут можна поділитись і похвалитись своїми знахідками на секонді:)</p>
+    <button id="tr-welcome-ok" onclick="closeTrWelcome()">Ок</button>
   </div>
 </div>
 
@@ -3131,7 +3162,8 @@ function updateAppbarHeight() {
   renderList();
   renderFavs();
   tryGetLocation();
-  switchTab('map');
+  const startTab = document.body.dataset.tab || savedTab() || 'map'; // читаємо до першого switchTab
+  switchTab(startTab);
   handleDeepLink();
   window._appReady = true;
   if (window.trHandleFindLink) window.trHandleFindLink();
@@ -3520,8 +3552,51 @@ function clearSearch() {
 }
 
 // ── Tabs ───────────────────────────────────────────────────────────────────
+const TABS = ['list','map','favs','info','treasures'];
+const TAB_KEY = 'sh_tab';
+const SKARBY_PATH = '/skarby/';
+const SKARBY_TITLE = 'Скарби — знахідки з секонд-хендів | База секондів України';
+const HOME_TITLE = 'Секонд-хенди в Україні - Львів, Київ, Харків, Дніпро, Одеса та інші міста | База секондів';
+let _beforeSkarby = null; // { path, title } — куди повертати URL після «Скарбів»
+
+// Вкладку відновлюємо лише після оновлення сторінки або кнопки «назад»
+function savedTab() {
+  const nav = performance.getEntriesByType('navigation')[0];
+  if (!nav || (nav.type !== 'reload' && nav.type !== 'back_forward')) return null;
+  try {
+    const t = sessionStorage.getItem(TAB_KEY);
+    return TABS.includes(t) ? t : null;
+  } catch(e) { return null; }
+}
+
+function syncTabUrl(tab) {
+  const onSkarby = location.pathname === SKARBY_PATH;
+  if (tab === 'treasures') {
+    if (onSkarby) return;
+    _beforeSkarby = { path: location.pathname + location.search, title: document.title };
+    const hash = location.hash.startsWith('#find=') ? location.hash : '';
+    history.replaceState(null, '', SKARBY_PATH + hash);
+    document.title = SKARBY_TITLE;
+  } else if (onSkarby) {
+    history.replaceState(null, '', _beforeSkarby ? _beforeSkarby.path : '/');
+    document.title = _beforeSkarby ? _beforeSkarby.title : HOME_TITLE;
+  }
+}
+
+const TR_WELCOME_KEY = 'sh_tr_welcome';
+function showTrWelcome() {
+  try { if (localStorage.getItem(TR_WELCOME_KEY)) return; } catch(e) {}
+  document.getElementById('tr-welcome').classList.add('open');
+}
+function closeTrWelcome() {
+  try { localStorage.setItem(TR_WELCOME_KEY, '1'); } catch(e) {}
+  document.getElementById('tr-welcome').classList.remove('open');
+}
+
 function switchTab(tab) {
   currentTab = tab;
+  try { sessionStorage.setItem(TAB_KEY, tab); } catch(e) {}
+  syncTabUrl(tab);
   const _trBack = document.getElementById('tr-back-fab');
   if (_trBack && tab !== 'map') _trBack.classList.remove('visible');
   ['list','map','favs','info','treasures'].forEach(t => {
@@ -3554,7 +3629,7 @@ function switchTab(tab) {
   setTimeout(updateAppbarHeight, 50);
   if (tab === 'map') { setTimeout(() => mainMap && mainMap.invalidateSize(), 100); renderMap(); }
   if (tab === 'favs') renderFavs();
-  if (tab === 'treasures') trInitIfNeeded();
+  if (tab === 'treasures') { window.trInitIfNeeded?.(); showTrWelcome(); }
 }
 
 // Перехід з списку/обраних на карту з фокусом на магазині (як onStoreTap у Flutter)
@@ -4161,12 +4236,13 @@ function iconNearMe() { return `<svg width="11" height="11" viewBox="0 0 24 24" 
 
 // ── Privacy screen ─────────────────────────────────────────────────────────
 const PRIVACY_HTML = `
+<p style="font-size:13px;color:var(--outline);margin:0 0 20px;">Оновлено: 11 грудня 2026 р.</p>
 <h2 style="font-size:13px;font-weight:600;letter-spacing:.04em;color:var(--green);text-transform:uppercase;margin:0 0 10px;">Загальна інформація</h2>
 <p>База секондів України (<strong>bazasecond.com.ua</strong>) – вебсайт для пошуку секонд-хендів України. Ми серйозно ставимося до вашої приватності й намагаємося збирати мінімум даних, необхідних для роботи сайту.</p>
 <hr style="border:none;border-top:1px solid var(--card-border);margin:24px 0;">
 <h2 style="font-size:13px;font-weight:600;letter-spacing:.04em;color:var(--green);text-transform:uppercase;margin:0 0 10px;">Що ми збираємо</h2>
-<p><strong>Аналітика Google Analytics (анонімна)</strong></p>
-<p>Ми використовуємо Google Analytics 4 для розуміння того, як користувачі взаємодіють із сайтом. Ці дані анонімні та не дозволяють ідентифікувати вас особисто.</p>
+<p><strong>Аналітика Google Analytics</strong></p>
+<p>Ми використовуємо Google Analytics 4 для розуміння того, як користувачі взаємодіють із сайтом. Ми не передаємо в аналітику ваше ім'я чи email.</p>
 <ul style="padding-left:20px;margin:0 0 14px;">
   <li>Які сторінки та функції переглядаються</li>
   <li>Географічний регіон (без точного місцеположення)</li>
@@ -4179,11 +4255,28 @@ const PRIVACY_HTML = `
 <p><strong>Обране та налаштування</strong></p>
 <p>Список обраних магазинів і обрані фільтри зберігаються виключно у вашому браузері (localStorage). Ми не маємо доступу до цих даних.</p>
 <p><strong>Пропозиції користувачів</strong></p>
-<p>Якщо ви надсилаєте пропозицію щодо нового магазину або зміни інформації, ми зберігаємо введені вами дані (місто, адреса, коментар) у Google Sheets. Особисті дані не є обов'язковими і не запитуються.</p>
+<p>Якщо ви надсилаєте пропозицію щодо нового магазину або зміни інформації, ми зберігаємо введені вами дані (місто, адреса, коментар) у Google Sheets. Особисті дані у формі пропозицій не запитуються.</p>
+<hr style="border:none;border-top:1px solid var(--card-border);margin:24px 0;">
+<h2 style="font-size:13px;font-weight:600;letter-spacing:.04em;color:var(--green);text-transform:uppercase;margin:0 0 10px;">Розділ «Скарби»</h2>
+<p>Переглядати знахідки можна без входу. Щоб публікувати, коментувати чи ставити вподобайки, потрібно увійти через Google.</p>
+<p><strong>Дані входу</strong></p>
+<p>Під час входу сервіс Firebase Authentication отримує з вашого облікового запису Google ім'я, email, фото профілю та створює ідентифікатор користувача. Пароль Google нам не передається. Email не показується іншим користувачам.</p>
+<p><strong>Що бачать інші відвідувачі</strong></p>
+<ul style="padding-left:20px;margin:0 0 14px;">
+  <li>Нікнейм і фото профілю Google</li>
+  <li>Instagram, якщо ви його додали: він видимий у картці вашого профілю. Позначка «Показувати мій Instagram» керує лише показом під конкретною знахідкою</li>
+  <li>Знахідки: фото, опис, магазин, ціна, час публікації</li>
+  <li>Коментарі та кількість вподобайок</li>
+</ul>
+<p>Також ми зберігаємо службові дані: хто поставив вподобайку та лічильник публікацій для захисту від спаму. Дані «Скарбів» зберігаються у Google Firebase. Не публікуйте на фото й у тексті те, чим не хочете ділитися з усіма.</p>
+<p><strong>Видалення</strong></p>
+<p>Свою знахідку чи коментар можна видалити будь-коли. Разом зі знахідкою видаляються коментарі під нею. Коментарі під знахідкою може видаляти її автор, а будь-який вміст — адміністратор.</p>
+<p>Коли ви видаляєте профіль, видаляються нікнейм, фото, Instagram та обліковий запис входу. Знахідки й коментарі залишаються з позначкою «Користувач видалив профіль», якщо ви не оберете видалити і їх. Службові записи (вподобайки з вашим ідентифікатором, лічильник публікацій) можуть залишатися; щоб видалити й їх, напишіть нам.</p>
 <hr style="border:none;border-top:1px solid var(--card-border);margin:24px 0;">
 <h2 style="font-size:13px;font-weight:600;letter-spacing:.04em;color:var(--green);text-transform:uppercase;margin:0 0 10px;">Що ми НЕ збираємо</h2>
 <ul style="padding-left:20px;margin:0 0 14px;">
-  <li>Ім'я, email або номер телефону</li>
+  <li>Номер телефону</li>
+  <li>Ім'я та email, якщо ви не входите через Google</li>
   <li>Паролі або платіжну інформацію</li>
   <li>Точне місцеположення без вашого дозволу</li>
   <li>Вміст буфера обміну або інших вкладок</li>
@@ -4191,7 +4284,8 @@ const PRIVACY_HTML = `
 <hr style="border:none;border-top:1px solid var(--card-border);margin:24px 0;">
 <h2 style="font-size:13px;font-weight:600;letter-spacing:.04em;color:var(--green);text-transform:uppercase;margin:0 0 10px;">Сторонні сервіси</h2>
 <ul style="padding-left:20px;margin:0 0 14px;">
-  <li><strong>Google Analytics 4</strong> - анонімна аналітика поведінки</li>
+  <li><strong>Google Analytics 4</strong> — аналітика відвідувань</li>
+  <li><strong>Google Firebase</strong> — вхід через Google та зберігання даних «Скарбів»</li>
   <li><strong>OpenStreetMap / <a href="https://leafletjs.com" target="_blank" rel="noopener" style="color:var(--green);">Leaflet</a></strong> — інтерактивна карта (дані © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" style="color:var(--green);">OpenStreetMap</a> contributors)</li>
   <li><strong>Google Maps</strong> — відкриття маршруту (за вашим запитом)</li>
   <li><strong>Google Sheets</strong> — зберігання пропозицій від користувачів</li>
@@ -4202,7 +4296,9 @@ const PRIVACY_HTML = `
 <ul style="padding-left:20px;margin:0 0 14px;">
   <li>Заборонити доступ до геолокації в налаштуваннях браузера</li>
   <li>Відмовитися від Google Analytics через <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener" style="color:var(--green);">офіційне розширення</a></li>
-  <li>Очистити збережені дані через очищення localStorage у браузері</li>
+  <li>Очистити збережені дані через очищення даних сайту в браузері</li>
+  <li>Видалити профіль у «Скарбах» (натисніть на свій нікнейм)</li>
+  <li>Попросити видалити ваші дані, написавши нам</li>
 </ul>
 <hr style="border:none;border-top:1px solid var(--card-border);margin:24px 0;">
 <h2 style="font-size:13px;font-weight:600;letter-spacing:.04em;color:var(--green);text-transform:uppercase;margin:0 0 10px;">Зв'язок</h2>
@@ -4745,7 +4841,7 @@ function trRenderStoreList() {
 function trSelectStore(s) {
   const idNum = s.id != null ? Number(s.id) : NaN;
   trStoreSel = { id: Number.isInteger(idNum) ? idNum : null, key: favKey(s.city, s.address), label: `${s.address}, ${s.city}` };
-  byId('tr-store-chosen-text').textContent = trStoreSel.label;
+  byId('tr-store-chosen-text').textContent = trStoreInfo(s);
   byId('tr-store-chosen').style.display = 'flex';
   byId('tr-store-picker').style.display = 'none';
 }
@@ -5217,6 +5313,18 @@ function trFormatPrice(find) {
   return `${n} ${sym}`;
 }
 
+// «Місто · адреса · мережа · Оновлення: … · Люкс: …» — лише заповнені поля
+function trStoreInfo(s) {
+  return [
+    s.city,
+    s.address,
+    s.network,
+    s.dayLabel ? 'Оновлення: ' + s.dayLabel : '',
+    s.luxDay && !/^Немає/.test(s.luxDay) ? 'Люкс: ' + s.luxDay : '',
+    s.hours ? 'Години: ' + s.hours : ''
+  ].filter(Boolean).join(' · ');
+}
+
 function trBuildCard(find) {
   const uid = trCurrentUser ? trCurrentUser.uid : null;
   const liked = !!(uid && find.likes.includes(uid));
@@ -5230,11 +5338,11 @@ function trBuildCard(find) {
   let storeHtml = '';
   const storeSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 7l1-4h18l1 4"/><path d="M2 7c0 1.1.9 2 2 2s2-.9 2-2 .9 2 2 2 2-.9 2-2 .9 2 2 2 2-.9 2-2 .9 2 2 2 2-.9 2-2"/><rect x="4" y="9" width="16" height="12" rx="1"/></svg>';
   if (store) {
-    storeHtml = `<div class="find-store-link clickable" data-action="store">${storeSvg}<span>${esc(store.address + ', ' + store.city)}</span></div>`;
+    storeHtml = `<div class="find-store-link clickable" data-action="store">${storeSvg}<span>Знайдено тут: <span class="tr-store-info">${esc(trStoreInfo(store))}</span></span></div>`;
   } else if (find.storeLabel) {
     let label = find.storeLabel;
     if (label.includes('|')) { const p = label.split('|'); label = p[1] + ', ' + p[0]; }
-    storeHtml = `<div class="find-store-link">${storeSvg}<span>${esc(label)}</span></div>`;
+    storeHtml = `<div class="find-store-link">${storeSvg}<span>Знайдено тут: ${esc(label)}</span></div>`;
   }
 
   const priceTxt = trFormatPrice(find);
@@ -5571,6 +5679,8 @@ onAuthStateChanged(auth, async user => {
 
 // If the page was opened with #find=ID and the app is already initialised
 if (window._appReady) window.trHandleFindLink();
+// Якщо «Скарби» відкрились раніше, ніж завантажився Firebase
+if (currentTab === 'treasures') window.trInitIfNeeded();
 window.addEventListener('hashchange', () => { trLinkHandled = false; if (window._appReady) window.trHandleFindLink(); });
 </script>
 </body>
