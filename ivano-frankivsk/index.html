@@ -854,10 +854,20 @@
       width: 30px; height: 30px; border-radius: 15px;
       object-fit: cover; display: none; flex-shrink: 0;
     }
-    #tr-user-name {
-      flex: 1; font-size: 13px; font-weight: 500;
-      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    #tr-user-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+    #tr-auth-text { flex: 1; font-size: 13px; font-weight: 500; }
+    #tr-auth-bar.signed-in { display: none; }
+
+    /* User chip in the title row */
+    #user-chip {
+      display: none; align-items: center; gap: 6px;
+      margin-left: auto; min-width: 0; max-width: 60%;
+      background: none; border: none; padding: 0; cursor: pointer;
+      color: var(--appbar-fg); font: 500 13px 'Roboto', sans-serif;
     }
+    #app.signed-in.tr-active #user-chip { display: flex; }
+    #app.signed-in #appbar-title { white-space: nowrap; flex-shrink: 0; margin-right: 12px; }
+    #app.signed-in #appbar-top { min-height: 30px; }
     #tr-sign-in-btn {
       background: var(--green); color: white; border: none;
       border-radius: 20px; padding: 6px 14px;
@@ -866,14 +876,6 @@
       white-space: nowrap; flex-shrink: 0;
     }
     #tr-sign-in-btn:active { opacity: 0.85; }
-    #tr-sign-out-btn {
-      background: none; border: 1px solid var(--card-border);
-      color: var(--outline); border-radius: 20px; padding: 5px 12px;
-      font-size: 12px; font-family: 'Roboto', sans-serif;
-      cursor: pointer; white-space: nowrap; flex-shrink: 0;
-    }
-    #tr-sign-out-btn:active { opacity: 0.75; }
-
     /* Find card */
     .find-card {
       background: var(--surface);
@@ -1059,16 +1061,14 @@
 #tr-linked { padding: 12px 12px 0; }
 .tr-linked-head { display:flex; align-items:center; justify-content:space-between; font-size:12px; color:var(--outline); margin-bottom:8px; }
 .tr-linked-head button { background:none; border:1px solid var(--card-border); border-radius:14px; padding:4px 10px; color:var(--outline); font:inherit; font-size:12px; cursor:pointer; }
-#tr-auth-bar.signed-in #tr-user-name, #tr-auth-bar.signed-in #tr-user-avatar { cursor: pointer; }
-#tr-auth-bar.signed-in #tr-user-name::after { content: ' ▾'; color: var(--outline); }
 /* comments */
 .find-comments { border-top: 1px solid var(--card-border); padding: 8px 12px 12px; }
 .find-actions button > * { pointer-events: none; }
 .find-card.find-highlight { outline: 2px solid var(--green); outline-offset: -2px; transition: outline-color .6s; }
-#tr-lightbox { position:fixed; inset:0; z-index:5600; background:rgba(0,0,0,0.92); display:none; align-items:center; justify-content:center; cursor:zoom-out; }
+#tr-lightbox { position:fixed; inset:0; z-index:5600; background:rgba(0,0,0,0.92); display:none; align-items:center; justify-content:center; cursor:zoom-out; touch-action:none; overflow:hidden; overscroll-behavior:contain; user-select:none; -webkit-user-select:none; }
 #tr-lightbox.open { display:flex; }
-#tr-lightbox img { max-width:100%; max-height:100%; object-fit:contain; }
-#tr-lightbox-x { position:absolute; top:calc(env(safe-area-inset-top,0px) + 12px); right:12px; width:44px; height:44px; border-radius:50%; background:rgba(255,255,255,0.18); color:#fff; font-size:22px; line-height:44px; text-align:center; pointer-events:none; }
+#tr-lightbox img { max-width:100%; max-height:100%; object-fit:contain; -webkit-user-drag:none; -webkit-touch-callout:none; }
+#tr-lightbox-x { position:absolute; top:calc(env(safe-area-inset-top,0px) + 12px); right:12px; width:44px; height:44px; border-radius:50%; background:rgba(255,255,255,0.18); color:#fff; font-size:22px; line-height:44px; text-align:center; z-index:1; border:none; padding:0; cursor:pointer; font-family:inherit; }
 .comment { padding: 6px 0; }
 .comment.reply { margin-left: 18px; padding-left: 10px; border-left: 2px solid var(--card-border); }
 .comment-acts { display:flex; gap:14px; margin-top:2px; }
@@ -1123,6 +1123,7 @@
 #tr-menu-title { font-size:16px; font-weight:700; text-align:center; padding-bottom:6px; }
 #tr-menu-box button { background:var(--bg); border:1px solid var(--card-border); border-radius:12px; padding:12px; color:inherit; font:inherit; font-size:14px; cursor:pointer; }
 #tr-menu-box button.danger { color:#E53935; }
+#tr-menu-box #tr-menu-close { position:absolute; top:10px; right:12px; background:none; border:none; padding:6px 10px; color:var(--outline); }
 #tr-delete-modal { display:none; position:fixed; inset:0; z-index:4100; background:rgba(0,0,0,0.7); align-items:center; justify-content:center; padding:20px; }
 #tr-delete-modal.open { display:flex; }
 #tr-delete-box { background:var(--surface); border-radius:20px; padding:22px 20px; width:100%; max-width:360px; display:flex; flex-direction:column; gap:14px; }
@@ -1360,6 +1361,11 @@
       <button id="suggest-new-btn" onclick="openSuggestNew()">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
         Запропонувати секонд
+      </button>
+      <button id="user-chip" type="button" aria-label="Мій профіль">
+        <img id="tr-user-avatar" src="" alt="" />
+        <span id="tr-user-name"></span>
+        <span aria-hidden="true">▾</span>
       </button>
     </div>
     <div id="filters">
@@ -1628,13 +1634,11 @@
     <!-- Treasures screen -->
     <div id="treasures-screen" class="screen">
       <div id="tr-auth-bar">
-        <img id="tr-user-avatar" src="" alt="" />
-        <span id="tr-user-name">Увійдіть, щоб ділитись знахідками</span>
+        <span id="tr-auth-text">Увійдіть, щоб ділитись знахідками</span>
         <button id="tr-sign-in-btn" onclick="trSignIn()">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
           Увійти
         </button>
-        <button id="tr-sign-out-btn" style="display:none;" onclick="trSignOut()">Вийти</button>
       </div>
       <div id="tr-loading" style="display:block;">
         <div class="tr-spinner"></div>
@@ -1845,10 +1849,11 @@
 <div id="tr-menu-sheet">
   <div id="tr-menu-bg"></div>
   <div id="tr-menu-box">
+    <button id="tr-menu-close" type="button" aria-label="Закрити">✕</button>
     <div id="tr-menu-title"></div>
     <button id="tr-menu-edit">Редагувати Instagram</button>
     <button id="tr-menu-delete" class="danger">Видалити профіль</button>
-    <button id="tr-menu-close">Закрити</button>
+    <button id="tr-menu-signout">Вийти</button>
   </div>
 </div>
 
@@ -2495,10 +2500,10 @@ function switchTab(tab) {
   if (trFab) trFab.classList.toggle('visible', tab === 'treasures');
   // Filters: visible only on list + map
   document.getElementById('filters').style.display = (tab === 'list' || tab === 'map') ? 'flex' : 'none';
-  // AppBar: hide title row on list too (title gone), show only on favs/info/treasures
+  // AppBar: title row on favs/info/treasures
   const titles = { list: 'Секонд-хенди в Україні', map: 'Карта', favs: 'Обрані', info: 'Інфо', treasures: 'Скарби' };
   document.getElementById('appbar-title').textContent = titles[tab] || '';
-  document.getElementById('appbar-top').style.display = (tab === 'favs' || tab === 'info' || tab === 'treasures') ? 'flex' : 'none';
+  syncTitleRow(tab);
   document.getElementById('suggest-new-btn').style.display = 'none';
   // Suggest FAB on map (bottom-right)
   const suggestMapFab = document.getElementById('suggest-map-fab');
@@ -2510,6 +2515,13 @@ function switchTab(tab) {
   if (tab === 'map') { setTimeout(() => mainMap && mainMap.invalidateSize(), 100); renderMap(); }
   if (tab === 'favs') renderFavs();
   if (tab === 'treasures') { window.trInitIfNeeded?.(); showTrWelcome(); }
+}
+
+// Плашка з заголовком — в «Обраних», «Інфо» та «Скарбах»; нікнейм — лише в «Скарбах»
+function syncTitleRow(tab) {
+  const show = tab === 'favs' || tab === 'info' || tab === 'treasures';
+  document.getElementById('appbar-top').style.display = show ? 'flex' : 'none';
+  document.getElementById('app').classList.toggle('tr-active', tab === 'treasures');
 }
 
 // Перехід з списку/обраних на карту з фокусом на магазині (як onStoreTap у Flutter)
@@ -3177,7 +3189,7 @@ const PRIVACY_HTML = `
   <li>Заборонити доступ до геолокації в налаштуваннях браузера</li>
   <li>Відмовитися від Google Analytics через <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener" style="color:var(--green);">офіційне розширення</a></li>
   <li>Очистити збережені дані через очищення даних сайту в браузері</li>
-  <li>Видалити профіль у «Скарбах» (натисніть на свій нікнейм)</li>
+  <li>Видалити профіль у «Скарбах» (натисніть на свій нікнейм угорі сторінки)</li>
   <li>Попросити видалити ваші дані, написавши нам</li>
 </ul>
 <hr style="border:none;border-top:1px solid var(--card-border);margin:24px 0;">
@@ -3555,26 +3567,18 @@ window.trCloseUserSheet = function() { byId('tr-user-sheet').classList.remove('o
 
 // ── Auth bar / menu ────────────────────────────────────────────────
 function trUpdateAuthBar() {
-  const bar = byId('tr-auth-bar');
-  const avatar = byId('tr-user-avatar');
-  const name = byId('tr-user-name');
-  const signInBtn = byId('tr-sign-in-btn');
-  const signOutBtn = byId('tr-sign-out-btn');
   const user = trCurrentUser;
-  bar.classList.toggle('signed-in', !!user);
+  const avatar = byId('tr-user-avatar');
+  byId('tr-auth-bar').classList.toggle('signed-in', !!user);
+  byId('app').classList.toggle('signed-in', !!user);
   if (user) {
     const p = trProfileCache[user.uid] || {};
     const photo = p.photo || user.photoURL;
-    if (photo) { avatar.src = photo; avatar.style.display = 'block'; }
-    name.textContent = p.nick || 'Вкажіть нікнейм…';
-    signInBtn.style.display = 'none';
-    signOutBtn.style.display = 'inline-block';
-  } else {
-    avatar.style.display = 'none';
-    name.textContent = 'Увійдіть, щоб ділитись знахідками';
-    signInBtn.style.display = 'flex';
-    signOutBtn.style.display = 'none';
+    if (photo) avatar.src = photo;
+    avatar.style.display = photo ? 'block' : 'none';
+    byId('tr-user-name').textContent = p.nick || 'Вкажіть нікнейм…';
   }
+  setTimeout(updateAppbarHeight, 50);
 }
 
 function trOpenMenu() {
@@ -4271,15 +4275,98 @@ function trBuildCard(find) {
   return card;
 }
 
+// Зум робимо самі (лише для фото), тому кнопка ✕ не рухається і не збільшується
+function trCreateLightbox() {
+  const lb = document.createElement('div');
+  lb.id = 'tr-lightbox';
+  lb.innerHTML = '<img alt="" draggable="false"><button type="button" id="tr-lightbox-x" aria-label="Закрити">✕</button>';
+  const img = lb.querySelector('img');
+  const x = lb.querySelector('#tr-lightbox-x');
+  const pointers = new Map();
+  let scale = 1, tx = 0, ty = 0, start = null, moved = false;
+
+  const apply = (dy = 0) => { img.style.transform = `translate(${tx}px, ${ty + dy}px) scale(${scale})`; };
+  const clamp = () => {
+    const mx = Math.max(0, (img.offsetWidth * scale - lb.clientWidth) / 2);
+    const my = Math.max(0, (img.offsetHeight * scale - lb.clientHeight) / 2);
+    tx = Math.min(mx, Math.max(-mx, tx));
+    ty = Math.min(my, Math.max(-my, ty));
+  };
+  const reset = () => { scale = 1; tx = ty = 0; start = null; pointers.clear(); lb.style.opacity = ''; apply(); };
+  const close = () => { lb.classList.remove('open'); reset(); };
+  lb._reset = reset;
+
+  // середина між пальцями (від центру екрана) та відстань між ними
+  const gesture = () => {
+    const [a, b] = [...pointers.values()];
+    const cx = lb.clientWidth / 2, cy = lb.clientHeight / 2;
+    return b
+      ? { x: (a.x + b.x) / 2 - cx, y: (a.y + b.y) / 2 - cy, dist: Math.hypot(a.x - b.x, a.y - b.y) }
+      : { x: a.x - cx, y: a.y - cy, dist: 0 };
+  };
+  const rebase = () => { start = pointers.size ? { ...gesture(), scale, tx, ty } : null; };
+  const zoomTo = (next, m, from) => {
+    scale = Math.min(5, Math.max(1, next));
+    tx = m.x - (from.x - from.tx) * (scale / from.scale);
+    ty = m.y - (from.y - from.ty) * (scale / from.scale);
+    clamp(); apply();
+  };
+
+  lb.addEventListener('pointerdown', ev => {
+    if (ev.target === x) return;
+    if (!pointers.size) moved = false;
+    pointers.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+    rebase();
+  });
+  lb.addEventListener('pointermove', ev => {
+    if (!pointers.has(ev.pointerId)) return;
+    pointers.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+    const g = gesture();
+    if (pointers.size > 1) {
+      moved = true;
+      zoomTo(start.scale * g.dist / (start.dist || 1), g, start);
+      return;
+    }
+    const dx = g.x - start.x, dy = g.y - start.y;
+    if (Math.hypot(dx, dy) > 8) moved = true;
+    if (!moved) return;
+    if (scale > 1) { tx = start.tx + dx; ty = start.ty + dy; clamp(); apply(); }
+    else if (!start.pinched) { const up = Math.min(0, dy); apply(up); lb.style.opacity = Math.max(0.4, 1 + up / 400); }
+  });
+  const end = ev => {
+    if (!pointers.has(ev.pointerId)) return;
+    const wasSingle = pointers.size === 1;
+    const dx = ev.clientX - lb.clientWidth / 2 - start.x, dy = ev.clientY - lb.clientHeight / 2 - start.y;
+    const pinched = start.pinched || !wasSingle;
+    pointers.delete(ev.pointerId);
+    // змах угору закриває, лише якщо фото не збільшене
+    if (ev.type === 'pointerup' && wasSingle && !pinched && scale === 1 && dy < -80 && -dy > Math.abs(dx)) { close(); return; }
+    rebase();
+    if (start) start.pinched = pinched;
+    if (!pointers.size) { lb.style.opacity = ''; if (scale === 1) { tx = ty = 0; apply(); } }
+  };
+  lb.addEventListener('pointerup', end);
+  lb.addEventListener('pointercancel', end);
+
+  // зум тачпадом / Ctrl + коліщатко на комп'ютері
+  lb.addEventListener('wheel', ev => {
+    ev.preventDefault();
+    const m = { x: ev.clientX - lb.clientWidth / 2, y: ev.clientY - lb.clientHeight / 2 };
+    zoomTo(scale * Math.exp(-ev.deltaY / 200), m, { ...m, scale, tx, ty });
+  }, { passive: false });
+  // iOS Safari: не даємо зумити всю сторінку
+  ['gesturestart', 'gesturechange', 'touchmove'].forEach(t => lb.addEventListener(t, ev => ev.preventDefault(), { passive: false }));
+
+  x.addEventListener('click', ev => { ev.stopPropagation(); close(); });
+  // дотик по екрану закриває, коли фото не збільшене
+  lb.addEventListener('click', () => { if (!moved && scale === 1) close(); });
+  document.body.appendChild(lb);
+  return lb;
+}
+
 function trOpenLightbox(src) {
-  let lb = byId('tr-lightbox');
-  if (!lb) {
-    lb = document.createElement('div');
-    lb.id = 'tr-lightbox';
-    lb.innerHTML = '<img alt=""><div id="tr-lightbox-x">✕</div>';
-    lb.addEventListener('click', () => lb.classList.remove('open'));
-    document.body.appendChild(lb);
-  }
+  const lb = byId('tr-lightbox') || trCreateLightbox();
+  lb._reset();
   lb.querySelector('img').src = src;
   lb.classList.add('open');
 }
@@ -4487,8 +4574,8 @@ function trInitUi() {
   });
 
   // Auth bar → profile menu
-  byId('tr-user-avatar').addEventListener('click', trOpenMenu);
-  byId('tr-user-name').addEventListener('click', trOpenMenu);
+  byId('user-chip').addEventListener('click', trOpenMenu);
+  byId('tr-menu-signout').addEventListener('click', () => { trCloseMenu(); window.trSignOut(); });
   byId('tr-menu-bg').addEventListener('click', trCloseMenu);
   byId('tr-menu-close').addEventListener('click', trCloseMenu);
   byId('tr-menu-edit').addEventListener('click', () => { trCloseMenu(); window.trOpenProfile('edit'); });
