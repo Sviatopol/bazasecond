@@ -842,21 +842,15 @@
     #treasures-screen { background: var(--bg); }
     #treasures-feed { padding: 12px 12px 24px; }
 
-    /* Auth bar */
-    #tr-auth-bar {
-      display: flex; align-items: center; gap: 10px;
-      padding: 10px 16px 6px;
-      background: var(--surface);
-      border-bottom: 1px solid var(--card-border);
-      flex-shrink: 0;
-    }
+    /* Вхід у плашці заголовка */
+    #tr-auth-box { display: none; align-items: center; justify-content: flex-end; gap: 10px; margin-left: auto; min-width: 0; padding-left: 12px; }
+    #app.signed-out.tr-active #tr-auth-box { display: flex; }
     #tr-user-avatar {
       width: 30px; height: 30px; border-radius: 15px;
       object-fit: cover; display: none; flex-shrink: 0;
     }
     #tr-user-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
-    #tr-auth-text { flex: 1; font-size: 13px; font-weight: 500; }
-    #tr-auth-bar.signed-in { display: none; }
+    #tr-auth-text { font-size: 12px; line-height: 1.3; text-align: right; min-width: 0; }
 
     /* User chip in the title row */
     #user-chip {
@@ -2606,6 +2600,13 @@
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
         Запропонувати секонд
       </button>
+      <div id="tr-auth-box">
+        <span id="tr-auth-text">Увійдіть, щоб хвалитись знахідками</span>
+        <button id="tr-sign-in-btn" onclick="trSignIn()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          Увійти
+        </button>
+      </div>
       <button id="user-chip" type="button" aria-label="Мій профіль">
         <img id="tr-user-avatar" src="" alt="" />
         <span id="tr-user-name"></span>
@@ -2877,13 +2878,6 @@
     </div>
     <!-- Treasures screen -->
     <div id="treasures-screen" class="screen">
-      <div id="tr-auth-bar">
-        <span id="tr-auth-text">Увійдіть, щоб ділитись знахідками</span>
-        <button id="tr-sign-in-btn" onclick="trSignIn()">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-          Увійти
-        </button>
-      </div>
       <div id="tr-loading" style="display:block;">
         <div class="tr-spinner"></div>
         Завантаження…
@@ -4813,7 +4807,7 @@ window.trCloseUserSheet = function() { byId('tr-user-sheet').classList.remove('o
 function trUpdateAuthBar() {
   const user = trCurrentUser;
   const avatar = byId('tr-user-avatar');
-  byId('tr-auth-bar').classList.toggle('signed-in', !!user);
+  byId('app').classList.toggle('signed-out', !user);
   byId('app').classList.toggle('signed-in', !!user);
   if (user) {
     const p = trProfileCache[user.uid] || {};
@@ -4903,7 +4897,7 @@ window.trInitIfNeeded = function() {
 
 // ── Post modal ─────────────────────────────────────────────────────
 window.trOpenPostModal = async function() {
-  if (!trCurrentUser) { showSnackbar('Увійдіть, щоб поділитись знахідкою'); return; }
+  if (!trCurrentUser) { showSnackbar('Увійдіть, щоб похвалитись знахідкою'); return; }
   const p = await trGetProfile(trCurrentUser.uid);
   if (!p.nick) { window.trOpenProfile('first'); return; }
   trRefreshIgControls();
