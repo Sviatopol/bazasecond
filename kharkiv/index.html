@@ -661,6 +661,23 @@
     .nav-item.active .nav-icon-outline { display: none; }
     .nav-item.active .nav-icon-filled { display: block; }
 
+    /* «Скарби» — виступаюча кругла кнопка по центру.
+       Виступ 12px: не більше, щоб не перекривати кнопки в нижніх шторках і атрибуцію карти */
+    #nav-treasures { justify-content: flex-start; padding: 0; }
+    #nav-treasures.active::before { display: none; }
+    .nav-chest {
+      width: 48px; height: 48px; border-radius: 50%; margin-top: -12px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      background: #C3C758; color: var(--yellow-text);
+      border: 3px solid var(--surface);
+      box-shadow: 0 3px 10px rgba(0,0,0,0.35);
+      transition: background 0.15s, color 0.15s, transform 0.1s;
+    }
+    #nav-treasures .nav-chest svg { width: 28px; height: 28px; }
+    .nav-chest .nav-icon-outline circle, .nav-chest .nav-icon-outline path[fill="#f2c14e"] { fill: #A84A42; }
+    #nav-treasures.active .nav-chest { background: #A84A40; color: white; border-color: #C3C758; }
+    #nav-treasures:active .nav-chest { transform: scale(0.93); }
+
     /* Map marker custom */
     .marker-pin {
       display: flex; flex-direction: column; align-items: center;
@@ -2515,19 +2532,8 @@
       <svg class="nav-icon-filled" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M20.5 3l-.16.03L15 5.1 9 3 3.36 4.9c-.21.07-.36.25-.36.48V20.5c0 .28.22.5.5.5l.16-.03L9 18.9l6 2.1 5.64-1.9c.21-.07.36-.25.36-.48V3.5c0-.28-.22-.5-.5-.5zM15 19l-6-2.11V5l6 2.11V19z"/></svg>
       Карта
     </button>
-    <button class="nav-item" id="nav-favs" onclick="switchTab('favs')">
-      <!-- favorite_outline (inactive) / favorite filled (active) -->
-      <svg class="nav-icon-outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-      <svg class="nav-icon-filled" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-      Обрані
-    </button>
-    <button class="nav-item" id="nav-info" onclick="switchTab('info')">
-      <!-- info_outline (inactive) / info filled (active) -->
-      <svg class="nav-icon-outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-      <svg class="nav-icon-filled" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
-      Інфо
-    </button>
     <button class="nav-item" id="nav-treasures" onclick="switchTab('treasures')">
+      <span class="nav-chest">
       <!-- chest outline (inactive) -->
       <svg class="nav-icon-outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M4.5 11 6 5.2A1.5 1.5 0 0 1 7.4 4h9.2a1.5 1.5 0 0 1 1.4 1.2L19.5 11"/>
@@ -2546,7 +2552,20 @@
         <path d="M7 12v7M17 12v7" stroke="#A84A42"/>
         <path d="M11 14h2v2.5h-2z" stroke="#A84A42" fill="#A84A42"/>
       </svg>
+      </span>
       Скарби
+    </button>
+    <button class="nav-item" id="nav-favs" onclick="switchTab('favs')">
+      <!-- favorite_outline (inactive) / favorite filled (active) -->
+      <svg class="nav-icon-outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      <svg class="nav-icon-filled" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+      Обрані
+    </button>
+    <button class="nav-item" id="nav-info" onclick="switchTab('info')">
+      <!-- info_outline (inactive) / info filled (active) -->
+      <svg class="nav-icon-outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      <svg class="nav-icon-filled" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+      Інфо
     </button>
   </nav>
 </div>
