@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Політика конфіденційності | bazasecond.com.ua</title>
+  <meta name="description" content="Які дані збирає bazasecond.com.ua, навіщо використовує cookie та сторонні сервіси і як видалити свої дані.">
+  <link rel="canonical" href="https://bazasecond.com.ua/privacy/">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#a84a42">
+  <meta property="og:title" content="Політика конфіденційності">
+  <meta property="og:description" content="Які дані збирає bazasecond.com.ua, навіщо використовує cookie та сторонні сервіси і як видалити свої дані.">
+  <meta property="og:url" content="https://bazasecond.com.ua/privacy/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://bazasecond.com.ua/icon-512.png">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-7RY8SDZLGH"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-7RY8SDZLGH');
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --green: #4CAF80;
+      --bg: #141412;
+      --surface: #242420;
+      --card-border: #2E2E2A;
+      --outline: #8A8880;
+      --on-surface: #F0EEE8;
+      --surface-variant: #2E2E2A;
+      --on-surface-variant: #C9C7C0;
+      --appbar-bg: #1E1E1B;
+      --appbar-fg: #F0EEE8;
+      --primary-container: #1B4332;
+      --on-primary-container: #AEECC9;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      font-family: 'Roboto', sans-serif;
+      background: var(--bg);
+      color: var(--on-surface);
+      min-height: 100%;
+    }
+
+    /* ── Header ── */
+    header {
+      background: var(--appbar-bg);
+      padding: calc(env(safe-area-inset-top, 0px) + 12px) 16px 14px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 1px solid var(--card-border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .back-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--appbar-fg);
+      padding: 6px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      text-decoration: none;
+      transition: background 0.15s;
+    }
+    .back-btn:active { background: rgba(255,255,255,0.1); }
+
+    header h1 {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--appbar-fg);
+      flex: 1;
+    }
+
+    /* ── Content ── */
+    .content {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 24px 16px 60px;
+    }
+
+    h2 {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      line-height: 1.3;
+    }
+
+    h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--green);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-top: 28px;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 15px;
+      line-height: 1.65;
+      color: rgba(240, 238, 232, 0.88);
+      margin-bottom: 12px;
+    }
+
+    ul {
+      padding-left: 20px;
+      margin-bottom: 12px;
+    }
+
+    li {
+      font-size: 15px;
+      line-height: 1.65;
+      color: rgba(240, 238, 232, 0.88);
+      margin-bottom: 6px;
+    }
+
+    a {
+      color: var(--green);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    a:hover { opacity: 0.85; }
+
+    .divider {
+      border: none;
+      border-top: 1px solid var(--card-border);
+      margin: 24px 0;
+    }
+
+    /* ── Geography grid ── */
+    .city-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 16px;
+      margin-bottom: 12px;
+    }
+    .city-grid a {
+      font-size: 14px;
+      white-space: nowrap;
+    }
+
+    /* ── Back to home button ── */
+    .home-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 32px;
+      background: var(--green);
+      color: #141412;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 11px 20px;
+      border-radius: 12px;
+      transition: opacity 0.15s;
+    }
+    .home-btn:hover { opacity: 0.9; color: #141412; }
+  </style>
+</head>
+<body>
+
+<header>
+  <a class="back-btn" href="/" aria-label="Назад" onclick="if (document.referrer.startsWith(location.origin)) { history.back(); return false; }">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+      <polyline points="15 18 9 12 15 6"/>
+    </svg>
+  </a>
+  <h1>Політика конфіденційності</h1>
+</header>
+
+<div class="content">
+
+<p style="font-size:13px;color:var(--outline);margin:0 0 20px;">Оновлено: 14 грудня 2026 р.</p>
+<h3>Загальна інформація</h3>
+<p>База секондів України (<strong>bazasecond.com.ua</strong>) – вебсайт для пошуку секонд-хендів України. Ми серйозно ставимося до вашої приватності й намагаємося збирати мінімум даних, необхідних для роботи сайту.</p>
+<hr class="divider">
+<h3>Що ми збираємо</h3>
+<p><strong>Аналітика Google Analytics</strong></p>
+<p>Ми використовуємо Google Analytics 4 для розуміння того, як користувачі взаємодіють із сайтом. Ми не передаємо в аналітику ваше ім'я чи email.</p>
+<ul>
+  <li>Які сторінки та функції переглядаються</li>
+  <li>Географічний регіон (без точного місцеположення)</li>
+  <li>Тип пристрою та браузер</li>
+  <li>Кількість візитів та їх тривалість</li>
+</ul>
+<p style="font-size:13px;color:var(--on-surface-variant);background:var(--surface-variant);border-left:3px solid var(--green);border-radius:6px;padding:12px 14px;margin:0 0 16px;">Google Analytics не збирає ім'я, email або номер телефону. Ви можете відмовитися від відстеження через <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">розширення для браузера</a>.</p>
+<p><strong>Геолокація</strong></p>
+<p>Сайт може запитувати доступ до вашого місцеположення для відображення найближчих магазинів на карті. Координати використовуються лише локально у вашому браузері — ми їх не зберігаємо і нікому не передаємо.</p>
+<p><strong>Обране та налаштування</strong></p>
+<p>Список обраних магазинів і обрані фільтри зберігаються виключно у вашому браузері (localStorage). Ми не маємо доступу до цих даних.</p>
+<p><strong>Пропозиції користувачів</strong></p>
+<p>Якщо ви надсилаєте пропозицію щодо нового магазину або зміни інформації, ми зберігаємо введені вами дані (місто, адреса, коментар) у Google Sheets. Особисті дані у формі пропозицій не запитуються.</p>
+<hr class="divider">
+<h3>Розділ «Скарби»</h3>
+<p>Переглядати знахідки можна без входу. Щоб публікувати, коментувати чи ставити вподобайки, потрібно увійти через Google.</p>
+<p><strong>Дані входу</strong></p>
+<p>Під час входу сервіс Firebase Authentication отримує з вашого облікового запису Google ім'я, email, фото профілю та створює ідентифікатор користувача. Пароль Google нам не передається. Email не показується іншим користувачам.</p>
+<p><strong>Що бачать інші відвідувачі</strong></p>
+<ul>
+  <li>Нікнейм і фото профілю Google</li>
+  <li>Instagram, якщо ви його додали: він видимий у картці вашого профілю. Позначка «Показувати мій Instagram» керує лише показом під конкретною знахідкою</li>
+  <li>Знахідки: фото, опис, магазин, ціна, час публікації</li>
+  <li>Коментарі та кількість вподобайок</li>
+</ul>
+<p>Також ми зберігаємо службові дані: хто поставив вподобайку та лічильник публікацій для захисту від спаму. Дані «Скарбів» зберігаються у Google Firebase. Не публікуйте на фото й у тексті те, чим не хочете ділитися з усіма.</p>
+<p><strong>Видалення</strong></p>
+<p>Свою знахідку чи коментар можна видалити будь-коли. Разом зі знахідкою видаляються коментарі під нею. Коментарі під знахідкою може видаляти її автор, а будь-який вміст — адміністратор.</p>
+<p>Коли ви видаляєте профіль, видаляються нікнейм, фото, Instagram та обліковий запис входу. Знахідки й коментарі залишаються з позначкою «Користувач видалив профіль», якщо ви не оберете видалити і їх. Службові записи (вподобайки з вашим ідентифікатором, лічильник публікацій) можуть залишатися; щоб видалити й їх, напишіть нам.</p>
+<hr class="divider">
+<h3>Що ми НЕ збираємо</h3>
+<ul>
+  <li>Номер телефону</li>
+  <li>Ім'я та email, якщо ви не входите через Google</li>
+  <li>Паролі або платіжну інформацію</li>
+  <li>Точне місцеположення без вашого дозволу</li>
+  <li>Вміст буфера обміну або інших вкладок</li>
+</ul>
+<hr class="divider">
+<h3>Сторонні сервіси</h3>
+<ul>
+  <li><strong>Google Analytics 4</strong> — аналітика відвідувань</li>
+  <li><strong>Google Firebase</strong> — вхід через Google та зберігання даних «Скарбів»</li>
+  <li><strong>OpenStreetMap / <a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a></strong> — інтерактивна карта (дані © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors)</li>
+  <li><strong>Google Maps</strong> — відкриття маршруту (за вашим запитом)</li>
+  <li><strong>Google Sheets</strong> — зберігання пропозицій від користувачів</li>
+  <li><strong>Google AdSense</strong> — показ рекламних оголошень. AdSense може використовувати файли cookie для персоналізації реклами на основі ваших попередніх відвідувань сайтів. Докладніше: <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">Політика реклами Google</a></li>
+</ul>
+<hr class="divider">
+<h3>Ваші права</h3>
+<ul>
+  <li>Заборонити доступ до геолокації в налаштуваннях браузера</li>
+  <li>Відмовитися від Google Analytics через <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">офіційне розширення</a></li>
+  <li>Очистити збережені дані через очищення даних сайту в браузері</li>
+  <li>Видалити профіль у «Скарбах» (натисніть на свій нікнейм угорі розділу)</li>
+  <li>Попросити видалити ваші дані, написавши нам</li>
+</ul>
+<hr class="divider">
+<h3>Зв'язок</h3>
+<p>E-mail: <a href="mailto:info@bazasecond.com.ua">info@bazasecond.com.ua</a></p>
+
+  <a class="home-btn" href="/">На головну сторінку</a>
+
+</div>
+
+</body>
+</html>

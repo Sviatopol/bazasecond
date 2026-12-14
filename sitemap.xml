@@ -13,6 +13,12 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://bazasecond.com.ua/privacy/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
     <loc>https://bazasecond.com.ua/skarby/</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>daily</changefreq>

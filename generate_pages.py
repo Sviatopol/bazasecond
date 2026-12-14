@@ -199,6 +199,7 @@ def update_sitemap(city_slugs):
     # Статичні сторінки (окрім головної)
     static_pages = [
         {'path': 'about/', 'changefreq': 'monthly', 'priority': '0.5'},
+        {'path': 'privacy/', 'changefreq': 'yearly', 'priority': '0.3'},
         {'path': 'skarby/', 'changefreq': 'daily', 'priority': '0.7'},
     ]
 
